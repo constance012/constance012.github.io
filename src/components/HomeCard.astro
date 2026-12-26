@@ -7,6 +7,7 @@ interface Props {
 const { href, heading } = Astro.props;
 ---
 
+<!-- The link itself stays in place and only the card inside it rises, so it cannot slip away from the cursor. -->
 <a href={href}>
   <div class="card pixel-corners">
     <div class="picture" aria-hidden="true"><slot name="picture" /></div>
@@ -29,6 +30,7 @@ const { href, heading } = Astro.props;
     min-width: 0;
     padding: 0.75rem 0.75rem 1rem;
     background: var(--color-surface);
+    transition: translate 0.15s ease-out;
   }
 
   .picture {
@@ -57,6 +59,17 @@ const { href, heading } = Astro.props;
   a:hover p,
   a:focus-visible p {
     color: var(--color-heading);
+  }
+
+  a:focus-visible .card {
+    translate: 0 calc(-2 * var(--pixel));
+  }
+
+  /* Only for a real cursor: on a touch screen the card would stay up after a tap. */
+  @media (hover: hover) {
+    a:hover .card {
+      translate: 0 calc(-2 * var(--pixel));
+    }
   }
 
   /* The cut corners would hide an outline drawn outside the card. */
