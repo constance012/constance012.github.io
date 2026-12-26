@@ -1,13 +1,15 @@
 ---
 import rifle from '../assets/rifle.png';
 import BootScreen from '../components/BootScreen.astro';
+import CoverCycle from '../components/CoverCycle.astro';
 import HomeCard from '../components/HomeCard.astro';
+import TypingConsole from '../components/TypingConsole.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getGames } from '../lib/games';
 import { getGpus } from '../lib/gpus';
 
-const [featuredGame] = await getGames();
-const [firstGpu] = await getGpus();
+const gameCovers = (await getGames()).map(({ data }) => data.cover);
+const gpuCovers = (await getGpus()).flatMap(({ data }) => data.photos.slice(0, 1));
 ---
 
 <BaseLayout description="Constance Anderson (Lam Van Quoc) is a Vietnamese game developer, GPU collector, and pixel art hobbyist. See the games and the graphics cards.">
@@ -29,22 +31,37 @@ const [firstGpu] = await getGpus();
     </div>
 
     <div class="cards">
-      <HomeCard href="/games/" heading="Games" thumbnail={featuredGame?.data.cover}>
+      <HomeCard href="/games/" heading="Games">
+        <CoverCycle slot="picture" covers={gameCovers} />
         Mobile rhythm games and 72-hour jam entries. See how I made them, then play.
       </HomeCard>
-      <HomeCard
-        href="/gpus/"
-        heading="GPU collection"
-        thumbnail={firstGpu?.data.photos[0]}
-        prompt="nvidia-smi"
-        reply="collection loading"
-      >
+      <HomeCard href="/gpus/" heading="GPU collection">
+        <Fragment slot="picture">
+          {
+            gpuCovers.length > 0 ? (
+              <CoverCycle covers={gpuCovers} />
+            ) : (
+              <TypingConsole command="nvidia-smi" phrases={['collection loading']} />
+            )
+          }
+        </Fragment>
         Graphics cards I collect, and the story behind each one.
       </HomeCard>
-      <HomeCard href="/about/" heading="About me" prompt="whoami" reply="game dev, pixel artist, GPU collector">
+      <HomeCard href="/about/" heading="About me">
+        <TypingConsole
+          slot="picture"
+          command="whoami"
+          phrases={['game developer', 'pixel art hobbyist', 'GPU collector']}
+        />
         How a self-taught developer ended up making games.
       </HomeCard>
-      <HomeCard href="/contact/" heading="Contact" prompt="ping constance" reply="online">
+      <HomeCard href="/contact/" heading="Contact">
+        <TypingConsole
+          slot="picture"
+          command="ping constance"
+          reply="online"
+          phrases={['nice to meet you!', 'welcome!', 'hello stranger!']}
+        />
         Got a project, a jam or a rare card? Say hello.
       </HomeCard>
     </div>

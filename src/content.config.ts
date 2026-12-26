@@ -29,7 +29,7 @@ const games = defineCollection({
       /** The game's submission page on the jam's site. */
       jamUrl: z.url().optional(),
       codeUrl: z.url().optional(),
-      /** Position among the featured games, which come first. 1 also appears on the home page. */
+      /** Position among the featured games, which come first. */
       featured: z.number().int().positive().optional(),
     }),
 });
