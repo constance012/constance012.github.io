@@ -23,6 +23,7 @@ const log = [
     root.classList.add('booting');
     const finish = () => {
       root.classList.replace('booting', 'booted');
+      dispatchEvent(new Event('boot-finished'));
       setTimeout(() => root.classList.remove('booted'), 400);
       clearTimeout(timer);
       removeEventListener('click', finish);

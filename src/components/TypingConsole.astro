@@ -1,0 +1,116 @@
+---
+// A small console that types a command, prints an optional reply that stays, then prints and deletes the
+// phrases in turn, forever.
+interface Props {
+  command: string;
+  reply?: string;
+  phrases: string[];
+}
+
+const { command, reply, phrases } = Astro.props;
+---
+
+<div class="console" data-command={command} data-reply={reply} data-phrases={JSON.stringify(phrases)}>
+  <div class="command" data-line><noscript>{command}</noscript></div>
+  {reply && <div data-line><noscript>{reply}</noscript></div>}
+  <div data-line><noscript>{phrases[0]}</noscript></div>
+</div>
+
+<script>
+  import { bootFinished, wait } from '../lib/animation';
+
+  // Milliseconds per character, then the pauses between steps.
+  const typing = 90;
+  const printing = 60;
+  const deleting = 35;
+  const shortPause = 500;
+  const readingPause = 2000;
+
+  async function print(line: HTMLElement, text: string, pace: number) {
+    line.dataset.caret = 'busy';
+    for (const character of text) {
+      line.textContent += character;
+      await wait(pace);
+    }
+    line.dataset.caret = 'waiting';
+  }
+
+  async function erase(line: HTMLElement) {
+    line.dataset.caret = 'busy';
+    while (line.textContent) {
+      line.textContent = line.textContent.slice(0, -1);
+      await wait(deleting);
+    }
+    line.dataset.caret = 'waiting';
+  }
+
+  async function run(box: HTMLElement) {
+    const lines = [...box.querySelectorAll<HTMLElement>('[data-line]')];
+    lines.forEach((line) => line.replaceChildren());
+    const last = lines.at(-1)!;
+    const { command = '', reply, phrases = '[]' } = box.dataset;
+
+    /** Prints a line that stays, then moves the caret on to the next line. */
+    const printAndStay = async (line: HTMLElement, text: string, pace: number) => {
+      await print(line, text, pace);
+      await wait(shortPause);
+      delete line.dataset.caret;
+    };
+
+    lines[0].dataset.caret = 'waiting';
+    await bootFinished;
+    await wait(shortPause);
+    await printAndStay(lines[0], command, typing);
+    if (reply) await printAndStay(lines[1], reply, printing);
+
+    const texts: string[] = JSON.parse(phrases);
+    for (let index = 0; texts.length > 0; index = (index + 1) % texts.length) {
+      await print(last, texts[index], printing);
+      await wait(readingPause);
+      await erase(last);
+      await wait(shortPause);
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-phrases]').forEach(run);
+</script>
+
+<style>
+  .console {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    font-family: var(--font-console);
+    line-height: 1.4;
+  }
+
+  /* An empty line keeps its height, and the space at the end of a half-typed phrase stays visible. */
+  [data-line] {
+    min-height: 1.4em;
+    white-space: pre-wrap;
+  }
+
+  .command {
+    color: var(--color-heading);
+  }
+
+  .command::before {
+    content: '> ';
+    color: var(--color-link);
+  }
+
+  [data-caret]::after {
+    content: '_';
+    color: var(--color-heading);
+  }
+
+  [data-caret='waiting']::after {
+    animation: blink 1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>
