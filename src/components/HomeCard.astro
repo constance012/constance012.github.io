@@ -20,11 +20,14 @@ const { href, heading } = Astro.props;
   a {
     display: grid;
     aspect-ratio: 1;
+    align-self: stretch; /* As high as the highest card in the row. */
+    width: 100%;
     color: var(--color-text);
     text-decoration: none;
   }
 
   .card {
+    container-type: inline-size; /* Lets the picture use the width of the card, as 100cqi. */
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -33,10 +36,12 @@ const { href, heading } = Astro.props;
     transition: translate 0.15s ease-out;
   }
 
+  /* Flatter than 1.82 to 1 would cut the title of the tallest cover, and narrower than 1.47 to 1 that of the widest. */
   .picture {
     position: relative;
-    flex: 1;
-    min-height: 6rem;
+    flex: 1 0 auto;
+    min-height: calc(100cqi / 1.82);
+    max-height: calc(100cqi / 1.47);
     margin-bottom: 0.875rem;
     overflow: hidden;
     background: var(--color-background);

@@ -22,6 +22,8 @@ const games = defineCollection({
       madeFor: z.string().optional(),
       section: z.enum(gameSections),
       cover: image(),
+      /** Which part of the cover the home page keeps when it cuts it off: 0 is the top, 100 the bottom. */
+      coverFocus: z.number().min(0).max(100).optional(),
       screenshots: z.array(z.strictObject({ image: image(), alt: z.string() })).min(1),
       /** A YouTube link plays on the page. Any other link opens in its own page. */
       trailer: z.url().optional(),

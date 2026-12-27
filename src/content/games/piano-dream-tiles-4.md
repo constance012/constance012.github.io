@@ -9,6 +9,7 @@ platforms: iOS, Android
 madeFor: Uplive
 section: Uplive
 cover: ../../assets/games/piano-dream-tiles-4/cover.jpg
+coverFocus: 25
 screenshots:
   - image: ../../assets/games/piano-dream-tiles-4/screenshot-1.jpg
     alt: Two hands holding a wide tile over a blue-haired character, with a perfect-hit counter above

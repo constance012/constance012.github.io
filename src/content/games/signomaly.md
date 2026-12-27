@@ -9,6 +9,7 @@ platforms: Web, Windows, macOS, Linux
 madeFor: Ludum Dare 59
 section: Personal
 cover: ../../assets/games/signomaly/cover.jpg
+coverFocus: 90
 screenshots:
   - image: ../../assets/games/signomaly/screenshot-1.jpg
     alt: A brick room with a countdown above one door and a score of 0 out of 3 above another

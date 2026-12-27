@@ -8,6 +8,7 @@ teamSize: 1
 platforms: Windows, macOS, Linux
 section: Personal
 cover: ../../assets/games/just-a-cube/cover.png
+coverFocus: 15
 screenshots:
   - image: ../../assets/games/just-a-cube/screenshot-1.png
     alt: A red cube heading toward a line of grey blocks

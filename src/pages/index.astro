@@ -8,8 +8,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getGames } from '../lib/games';
 import { getGpus } from '../lib/gpus';
 
-const gameCovers = (await getGames()).map(({ data }) => data.cover);
-const gpuCovers = (await getGpus()).flatMap(({ data }) => data.photos.slice(0, 1));
+const gameCovers = (await getGames()).map(({ data }) => ({ image: data.cover, focus: data.coverFocus }));
+const gpuCovers = (await getGpus()).flatMap(({ data }) => data.photos.slice(0, 1).map((image) => ({ image })));
 ---
 
 <BaseLayout description="Constance Anderson (Lam Van Quoc) is a Vietnamese game developer, GPU collector, and pixel art hobbyist. See the games and the graphics cards.">

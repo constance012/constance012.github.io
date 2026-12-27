@@ -9,6 +9,7 @@ platforms: iOS, Android
 madeFor: Uplive
 section: Uplive
 cover: ../../assets/games/piano-magic-notes-7/cover.jpg
+coverFocus: 20
 screenshots:
   - image: ../../assets/games/piano-magic-notes-7/screenshot-1.jpg
     alt: Album covers of several songs, each with a play button

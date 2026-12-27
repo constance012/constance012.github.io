@@ -9,6 +9,7 @@ platforms: Web, Windows, macOS, Linux
 madeFor: Ludum Dare 55
 section: Personal
 cover: ../../assets/games/necrogirl/cover.png
+coverFocus: 0
 screenshots:
   - image: ../../assets/games/necrogirl/screenshot-1.png
     alt: Asari and her units fighting enemies in a green field beside a lake
