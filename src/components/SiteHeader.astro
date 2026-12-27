@@ -1,4 +1,6 @@
 ---
+import ThemeSwitch from './ThemeSwitch.astro';
+
 const links = [
   { href: '/games/', label: 'Games' },
   { href: '/gpus/', label: 'GPUs' },
@@ -16,19 +18,22 @@ const isCurrent = (href: string) => pathname.startsWith(href);
       <span class="first">Constance Anderson</span>{' '}
       <span class="second">Lam Van Quoc</span>
     </a>
-    <nav aria-label="Main">
-      <ul>
-        {
-          links.map(({ href, label }) => (
-            <li>
-              <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
-                {label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+    <div class="menu">
+      <nav aria-label="Main">
+        <ul>
+          {
+            links.map(({ href, label }) => (
+              <li>
+                <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <ThemeSwitch />
+    </div>
   </div>
 </header>
 
@@ -71,6 +76,12 @@ const isCurrent = (href: string) => pathname.startsWith(href);
 
   .second {
     color: var(--color-text);
+  }
+
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 3vw, 1.75rem);
   }
 
   ul {

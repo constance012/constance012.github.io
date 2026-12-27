@@ -1,0 +1,56 @@
+---
+// Switches between the dark and the light theme. The script in BaseLayout applies the choice on every page.
+import moon from '../assets/theme/moon.png';
+import sun from '../assets/theme/sun.png';
+---
+
+<button type="button" aria-label="Switch between the dark and the light theme" title="Switch theme">
+  <img class="sun" src={sun.src} alt="" width={32} height={32} />
+  <img class="moon" src={moon.src} alt="" width={32} height={32} />
+</button>
+
+<script>
+  document.querySelector('header button')!.addEventListener('click', () => {
+    const { dataset } = document.documentElement;
+    dataset.theme = dataset.theme === 'light' ? 'dark' : 'light';
+    try {
+      localStorage.setItem('theme', dataset.theme);
+    } catch {} // Without storage, the choice lasts until the next page.
+  });
+</script>
+
+<style>
+  /* The icon itself lines up with the edge of the page. */
+  button {
+    margin-right: -0.5rem;
+    padding: 0.25rem;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--color-surface);
+  }
+
+  /* The icons are 16x16, shown twice as large. */
+  img {
+    image-rendering: pixelated;
+  }
+
+  /* The icon shows the theme a click leads to. */
+  .moon,
+  :global([data-theme='light']) .sun {
+    display: none;
+  }
+
+  :global([data-theme='light']) .moon {
+    display: block;
+  }
+
+  @media (scripting: none) {
+    button {
+      display: none;
+    }
+  }
+</style>

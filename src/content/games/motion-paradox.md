@@ -9,6 +9,7 @@ platforms: Web, Windows, macOS, Linux
 madeFor: LOWREZJAM 2024
 section: Personal
 cover: ../../assets/games/motion-paradox/cover.png
+coverFocus: 40
 screenshots:
   - image: ../../assets/games/motion-paradox/screenshot-1.png
     alt: Dr. Emit wondering where he is, in a dialogue box

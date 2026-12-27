@@ -9,6 +9,7 @@ platforms: Web
 madeFor: GMTK Game Jam 2025
 section: Personal
 cover: ../../assets/games/looping-doors/cover.jpg
+coverFocus: 45
 screenshots:
   - image: ../../assets/games/looping-doors/screenshot-1.jpg
     alt: A dim room with a button on a pillar and a sign that says "Hit the button"

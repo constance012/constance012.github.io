@@ -45,6 +45,20 @@ const previewAlt = preview?.alt ?? 'Pixel art of a bedroom on a rainy night, wit
     <meta property="og:image:height" content={previewHeight} />
     <meta property="og:image:alt" content={previewAlt} />
     <meta name="twitter:card" content={previewWidth > 1.5 * previewHeight ? 'summary_large_image' : 'summary'} />
+    <!-- Sets the chosen theme before anything is drawn. Runs again when the visitor changes it in another tab,
+         or comes back to a page the browser kept in memory. -->
+    <script is:inline>
+      (() => {
+        const apply = () => {
+          try {
+            document.documentElement.dataset.theme = localStorage.getItem('theme') ?? 'dark';
+          } catch {} // Without storage, every page starts dark.
+        };
+        apply();
+        addEventListener('storage', apply);
+        addEventListener('pageshow', (event) => event.persisted && apply());
+      })();
+    </script>
     <!-- Loads the font early, so the text does not move when it arrives. -->
     <link rel="preload" as="font" type="font/woff2" href={fontFile} crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

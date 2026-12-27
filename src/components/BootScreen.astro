@@ -3,11 +3,21 @@
 // moment before the fade. It plays once per visit, and any click or key goes straight to the fade.
 // It also plays when a device asks for less motion, because only a thin bar and text lines change.
 const log = [
-  { text: '[Log] Initializing engine' },
-  { text: '[Log] Loading scene "Home"' },
-  { text: '[Log] Compiling 128 shader variants' },
-  { text: '[Warning] Coffee is not set to an instance of an object', warning: true },
-  { text: '[Log] Ready. Press any key to skip' },
+  '[Log] Initializing engine',
+  '[Log] Loading scene "Home"',
+  '[Log] Compiling 128 shader variants',
+  'joke',
+  '[Log] Ready. Press any key to skip',
+];
+
+/** One of these takes the place of "joke", never the same one twice in a row. */
+const jokes = [
+  'NullReferenceException: Coffee is not set to an instance of an object',
+  'Yay it works in the editor. Good luck',
+  'The older the GPU, the sweeter the appeal',
+  'StackOverflowException: not enough thermal paste for these GPUs',
+  '5 minutes left in the jam. Still finalizing the build',
+  'Artist and programmer are the same person',
 ];
 ---
 
@@ -23,6 +33,7 @@ const log = [
     root.classList.add('booting');
     const finish = () => {
       root.classList.replace('booting', 'booted');
+      dispatchEvent(new Event('boot-finished'));
       setTimeout(() => root.classList.remove('booted'), 400);
       clearTimeout(timer);
       removeEventListener('click', finish);
@@ -39,15 +50,25 @@ const log = [
     <div class="track"><div class="progress"></div></div>
     <ol>
       {
-        log.map(({ text, warning }, index) => (
-          <li class:list={{ warning }} style={`--index: ${index}`}>
-            {text}
+        log.map((text, index) => (
+          <li class:list={{ warning: text === 'joke' }} style={`--index: ${index}`}>
+            {text === 'joke' ? '' : text}
           </li>
         ))
       }
     </ol>
   </div>
 </div>
+
+<script define:vars={{ jokes }}>
+  if (document.documentElement.classList.contains('booting')) {
+    const last = localStorage.getItem('joke');
+    const others = jokes.filter((joke) => joke !== last);
+    const joke = others[Math.floor(Math.random() * others.length)];
+    localStorage.setItem('joke', joke);
+    document.querySelector('.boot .warning').textContent = `[Warning] ${joke}`;
+  }
+</script>
 
 <style>
   .boot {
@@ -104,7 +125,13 @@ const log = [
   }
 
   .warning {
-    color: #e0b060;
+    color: #d8b868;
+  }
+
+  /* Yellow letters are unreadable on the light background, so there the line itself is yellow. */
+  :global([data-theme='light']) .warning {
+    background: #d8b868;
+    color: var(--color-heading);
   }
 
   @keyframes fill {

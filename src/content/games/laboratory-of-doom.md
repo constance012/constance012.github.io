@@ -9,6 +9,7 @@ platforms: Web, Windows, macOS, Linux
 madeFor: Ludum Dare 54
 section: Personal
 cover: ../../assets/games/laboratory-of-doom/cover.png
+coverFocus: 55
 screenshots:
   - image: ../../assets/games/laboratory-of-doom/screenshot-1.png
     alt: The open inventory, showing the details of the flashlight

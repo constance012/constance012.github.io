@@ -1,0 +1,134 @@
+---
+// A few small squares that rise behind the page like embers: they sway, shrink and burn out on the way up.
+// Change the amount here.
+const amount = 20;
+---
+
+<div class="embers" aria-hidden="true">
+  {Array.from({ length: amount }, () => <span />)}
+</div>
+
+<script>
+  import { random } from '../lib/animation';
+
+  const embers = [...document.querySelectorAll<HTMLElement>('.embers span')];
+
+  embers.forEach((ember, index) => {
+    const seconds = random(5, 10);
+    ember.style.animationDuration = `${seconds}s`;
+    // Starts somewhere along the way, so they are already spread out when the page opens.
+    ember.style.animationDelay = `${-seconds * ((index * 0.618) % 1)}s`;
+
+    choosePath(ember, index);
+    ember.addEventListener('animationiteration', (event) => {
+      if (event.animationName.includes('rise')) choosePath(ember, index);
+    });
+  });
+
+  /** Gives an ember a new random path. Runs again each time it starts over at the bottom. */
+  function choosePath(ember: HTMLElement, index: number) {
+    const set = (name: string, value: string) => ember.style.setProperty(name, value);
+    // Everyone stays in a column of their own, so they never gather in one place.
+    set('left', `${((index + Math.random()) / embers.length) * 100}%`);
+    set('--size', `${random(2, 3.5)}`);
+    // How far it gets before it burns out, as a share of the window's height.
+    set('--height', `${random(60, 88)}svh`);
+
+    // Turns the other way at every point, each time by a different distance.
+    let side = Math.random() < 0.5 ? -1 : 1;
+    let x = 0;
+    for (let turn = 1; turn <= 6; turn++) {
+      x += side * random(1, 5);
+      side = -side;
+      set(`--turn-${turn}`, `${x}rem`);
+    }
+  }
+</script>
+
+<style>
+  .embers {
+    --color-1: #d86858;
+    --color-2: #e88858;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  :global([data-theme='light']) .embers {
+    --color-1: #d8c8a8;
+    --color-2: #d8b868;
+  }
+
+  /* The script sets how long the way up takes. Until then, they wait below the window. */
+  span {
+    position: absolute;
+    top: 100%;
+    width: calc(var(--size) * var(--pixel));
+    aspect-ratio: 1;
+    background: var(--color-1);
+    animation:
+      rise linear infinite,
+      sway ease-in-out infinite;
+  }
+
+  span:nth-child(even) {
+    background: var(--color-2);
+  }
+
+  :global([data-paused]) span {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .embers {
+      display: none;
+    }
+  }
+
+  /* Without scripts the pause button does not work, so nothing may move. */
+  @media (scripting: none) {
+    .embers {
+      display: none;
+    }
+  }
+
+  @keyframes rise {
+    70% {
+      opacity: 1;
+    }
+
+    to {
+      transform: translateY(calc(-1 * var(--height))) scale(0.2);
+      opacity: 0;
+    }
+  }
+
+  /* The turns are not evenly spaced, so the swaying has no steady beat. */
+  @keyframes sway {
+    14% {
+      translate: var(--turn-1);
+    }
+
+    31% {
+      translate: var(--turn-2);
+    }
+
+    45% {
+      translate: var(--turn-3);
+    }
+
+    63% {
+      translate: var(--turn-4);
+    }
+
+    80% {
+      translate: var(--turn-5);
+    }
+
+    to {
+      translate: var(--turn-6);
+    }
+  }
+</style>

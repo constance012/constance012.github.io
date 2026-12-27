@@ -9,6 +9,7 @@ platforms: Web, Windows, macOS, Linux
 madeFor: Ludum Dare 57
 section: Personal
 cover: ../../assets/games/into-the-abyss/cover.png
+coverFocus: 0
 screenshots:
   - image: ../../assets/games/into-the-abyss/screenshot-1.png
     alt: The archaeologist at the edge of the hole, with a hint that explains how to dig
