@@ -14,7 +14,7 @@ const amount = 20;
   const embers = [...document.querySelectorAll<HTMLElement>('.embers span')];
 
   embers.forEach((ember, index) => {
-    const seconds = random(14, 26);
+    const seconds = random(5, 10);
     ember.style.animationDuration = `${seconds}s`;
     // Starts somewhere along the way, so they are already spread out when the page opens.
     ember.style.animationDelay = `${-seconds * ((index * 0.618) % 1)}s`;
@@ -32,7 +32,7 @@ const amount = 20;
     set('left', `${((index + Math.random()) / embers.length) * 100}%`);
     set('--size', `${random(2, 3.5)}`);
     // How far it gets before it burns out, as a share of the window's height.
-    set('--height', `${random(50, 88)}svh`);
+    set('--height', `${random(60, 88)}svh`);
 
     // Turns the other way at every point, each time by a different distance.
     let side = Math.random() < 0.5 ? -1 : 1;
