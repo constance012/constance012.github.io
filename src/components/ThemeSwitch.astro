@@ -1,40 +1,12 @@
 ---
 // Switches between the dark and the light theme. The script in BaseLayout applies the choice on every page.
-import PixelIcon from './PixelIcon.astro';
-
-const sun = [
-  '.....##.....',
-  '.#...##...#.',
-  '............',
-  '....####....',
-  '...######...',
-  '##.######.##',
-  '##.######.##',
-  '...######...',
-  '....####....',
-  '............',
-  '.#...##...#.',
-  '.....##.....',
-];
-const moon = [
-  '............',
-  '....###.....',
-  '..###.......',
-  '..##........',
-  '.###........',
-  '.###........',
-  '.###.....#..',
-  '.####...##..',
-  '..########..',
-  '..#######...',
-  '....###.....',
-  '............',
-];
+import moon from '../assets/theme/moon.png';
+import sun from '../assets/theme/sun.png';
 ---
 
 <button type="button" aria-label="Switch between the dark and the light theme" title="Switch theme">
-  <span class="sun"><PixelIcon rows={sun} size={24} /></span>
-  <span class="moon"><PixelIcon rows={moon} size={24} /></span>
+  <img class="sun" src={sun.src} alt="" width={32} height={32} />
+  <img class="moon" src={moon.src} alt="" width={32} height={32} />
 </button>
 
 <script>
@@ -51,19 +23,19 @@ const moon = [
   /* The icon itself lines up with the edge of the page. */
   button {
     margin-right: -0.5rem;
-    padding: 0.5rem;
+    padding: 0.25rem;
     border: 0;
     background: none;
-    color: var(--color-heading);
     cursor: pointer;
   }
 
   button:hover {
-    color: var(--color-link);
+    background: var(--color-surface);
   }
 
-  span {
-    display: block;
+  /* The icons are 16x16, shown twice as large. */
+  img {
+    image-rendering: pixelated;
   }
 
   /* The icon shows the theme a click leads to. */
