@@ -39,8 +39,8 @@ const frames = flash.width / flash.height;
   const rise = 4;
 
   /** The shell's flight: speeds in pixels per second, where up and left are negative. */
-  const flightTime = 0.75;
-  const gravity = 900;
+  const flightTime = 0.6;
+  const gravity = 1500;
   const random = (from: number, to: number) => from + Math.random() * (to - from);
 
   const box = document.querySelector<HTMLElement>('[data-rifle]')!;
@@ -71,7 +71,7 @@ const frames = flash.width / flash.height;
 
   /** Throws out a shell. Every shot gets its own, on a slightly different path. */
   function eject() {
-    const speedX = random(-130, -30);
+    const speedX = random(-130, -50);
     const speedY = random(-330, -220);
     const spin = random(-900, -300);
     const steps = 24;
