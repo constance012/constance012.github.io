@@ -1,0 +1,70 @@
+---
+// Pauses and resumes everything on the home page that moves by itself.
+import PixelIcon from './PixelIcon.astro';
+
+const pause = ['##..##', '##..##', '##..##', '##..##', '##..##', '##..##'];
+const play = ['##....', '####..', '######', '######', '####..', '##....'];
+---
+
+<button type="button" class="pause" aria-label="Pause the animations" title="Pause the animations">
+  <span class="when-running"><PixelIcon rows={pause} size={18} /></span>
+  <span class="when-paused"><PixelIcon rows={play} size={18} /></span>
+</button>
+
+<script>
+  import { setPaused } from '../lib/animation';
+
+  const button = document.querySelector<HTMLButtonElement>('.pause')!;
+  let paused = false;
+
+  button.addEventListener('click', () => {
+    paused = !paused;
+    setPaused(paused);
+    button.title = `${paused ? 'Resume' : 'Pause'} the animations`;
+    button.ariaLabel = button.title;
+  });
+</script>
+
+<style>
+  /* In the empty space above the name, so it never covers anything. */
+  .pause {
+    position: absolute;
+    top: calc(0.25rem - var(--page-top));
+    right: -0.5rem;
+    padding: 0.5rem;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .pause:hover {
+    color: var(--color-heading);
+  }
+
+  span {
+    display: block;
+  }
+
+  .when-paused,
+  :global([data-paused]) .when-running {
+    display: none;
+  }
+
+  :global([data-paused]) .when-paused {
+    display: block;
+  }
+
+  /* There is nothing to pause. */
+  @media (prefers-reduced-motion: reduce) {
+    .pause {
+      display: none;
+    }
+  }
+
+  @media (scripting: none) {
+    .pause {
+      display: none;
+    }
+  }
+</style>

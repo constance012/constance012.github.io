@@ -1,6 +1,6 @@
 ---
 // A small console that types a command, prints an optional reply that stays, then prints and deletes the
-// phrases in turn, forever.
+// phrases in turn, forever. When the device asks for less motion, the finished text just stands there.
 interface Props {
   command: string;
   reply?: string;
@@ -17,7 +17,7 @@ const { command, reply, phrases } = Astro.props;
 </div>
 
 <script>
-  import { bootFinished, wait } from '../lib/animation';
+  import { bootFinished, lessMotion, wait } from '../lib/animation';
 
   // Milliseconds per character, then the pauses between steps.
   const typing = 90;
@@ -49,6 +49,12 @@ const { command, reply, phrases } = Astro.props;
     lines.forEach((line) => line.replaceChildren());
     const last = lines.at(-1)!;
     const { command = '', reply, phrases = '[]' } = box.dataset;
+    const texts: string[] = JSON.parse(phrases);
+
+    if (lessMotion) {
+      [command, reply, texts[0]].filter(Boolean).forEach((text, index) => (lines[index].textContent = text!));
+      return;
+    }
 
     /** Prints a line that stays, then moves the caret on to the next line. */
     const printAndStay = async (line: HTMLElement, text: string, pace: number) => {
@@ -63,7 +69,6 @@ const { command, reply, phrases } = Astro.props;
     await printAndStay(lines[0], command, typing);
     if (reply) await printAndStay(lines[1], reply, printing);
 
-    const texts: string[] = JSON.parse(phrases);
     for (let index = 0; texts.length > 0; index = (index + 1) % texts.length) {
       await print(last, texts[index], printing);
       await wait(readingPause);
@@ -106,6 +111,10 @@ const { command, reply, phrases } = Astro.props;
 
   [data-caret='waiting']::after {
     animation: blink 1s steps(1) infinite;
+  }
+
+  :global([data-paused]) [data-caret]::after {
+    animation: none;
   }
 
   @keyframes blink {

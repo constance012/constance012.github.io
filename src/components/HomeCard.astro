@@ -33,7 +33,6 @@ const { href, heading } = Astro.props;
     min-width: 0;
     padding: 0.75rem 0.75rem 1rem;
     background: var(--color-surface);
-    transition: translate 0.15s ease-out;
   }
 
   /* Flatter than 1.82 to 1 would cut the title of the tallest cover, and narrower than 1.47 to 1 that of the widest. */
@@ -68,12 +67,18 @@ const { href, heading } = Astro.props;
     color: var(--color-on-button);
   }
 
-  a:focus-visible .card {
-    translate: 0 calc(-2 * var(--pixel));
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      transition: translate 0.15s ease-out;
+    }
+
+    a:focus-visible .card {
+      translate: 0 calc(-2 * var(--pixel));
+    }
   }
 
   /* Only for a real cursor: on a touch screen the card would stay up after a tap. */
-  @media (hover: hover) {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     a:hover .card {
       translate: 0 calc(-2 * var(--pixel));
     }

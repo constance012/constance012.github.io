@@ -1,6 +1,7 @@
 ---
 // Shows five random covers, one after another, and picks a new five on every page load. The covers wait
 // in a template, so the browser downloads only the ones that were picked, each just before its turn.
+// When the device asks for less motion, the first cover stays.
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 
@@ -21,7 +22,7 @@ const position = (focus = 50) => `object-position: 50% ${focus}%`;
 </div>
 
 <script>
-  import { bootFinished, wait } from '../lib/animation';
+  import { bootFinished, lessMotion, wait } from '../lib/animation';
 
   const amount = 5;
   const stay = 3000;
@@ -42,6 +43,12 @@ const position = (focus = 50) => `object-position: 50% ${focus}%`;
 
   async function cycle(box: HTMLElement) {
     const all = box.querySelector('template')!.content.querySelectorAll('img');
+    if (lessMotion) {
+      all[0].style.opacity = '1';
+      box.append(all[0]);
+      return;
+    }
+
     const queue = pickRandom([...all], amount);
     let current: HTMLImageElement | undefined;
 

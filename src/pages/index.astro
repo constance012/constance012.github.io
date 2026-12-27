@@ -3,6 +3,7 @@ import rifle from '../assets/rifle.png';
 import BootScreen from '../components/BootScreen.astro';
 import CoverCycle from '../components/CoverCycle.astro';
 import HomeCard from '../components/HomeCard.astro';
+import PauseButton from '../components/PauseButton.astro';
 import TypingConsole from '../components/TypingConsole.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getGames } from '../lib/games';
@@ -16,6 +17,7 @@ const gpuCovers = (await getGpus()).flatMap(({ data }) => data.photos.slice(0, 1
   <BootScreen slot="before-page" />
 
   <div class="home">
+    <PauseButton />
     <div class="intro">
       <div class="name">
         <h1>Constance Anderson <span>Lam Van Quoc</span></h1>
@@ -70,6 +72,7 @@ const gpuCovers = (await getGpus()).flatMap(({ data }) => data.photos.slice(0, 1
 
 <style>
   .home {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(2rem, 6vh, 4.5rem);
