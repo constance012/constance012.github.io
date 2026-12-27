@@ -19,23 +19,39 @@
   line-gap-override: 0%;
 }
 
-/* Styles shared by every page. Change a color or size here and it changes everywhere. */
+/* Styles shared by every page. Change a color or size here and it changes everywhere.
+   Every color comes from the palette of the icons. */
 :root {
   color-scheme: dark;
 
   --color-background: #281828;
-  --color-surface: #382438;
-  --color-text: #b88888;
-  --color-heading: #f0d8d0;
-  --color-accent: #a83848;
-  --color-link: #e87888;
+  --color-surface: #382848;
+  --color-text: #c89898;
+  --color-heading: #d8d8d8;
+  --color-link: #e88858;
+
+  /* The same in both themes. */
+  --color-accent: #a83848; /* Lines and decoration, never behind text. */
+  --color-button: #882838; /* Buttons, and a card under the cursor. */
+  --color-on-button: #d8d8d8;
 
   --font-body: 'Lexend Variable', 'Lexend stand-in', system-ui, sans-serif;
   --font-console: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   --page-width: 80rem;
   --page-padding: clamp(1rem, 4vw, 2.5rem);
+  --page-top: clamp(2rem, 6vh, 4rem);
   --pixel: 4px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-background: #a8a8b8;
+  --color-surface: #d8d8d8;
+  --color-text: #382848;
+  --color-heading: #281828;
+  --color-link: #582838;
 }
 
 *,
@@ -61,7 +77,7 @@ main {
   width: 100%;
   max-width: calc(var(--page-width) + 2 * var(--page-padding));
   margin-inline: auto;
-  padding: clamp(2rem, 6vh, 4rem) var(--page-padding);
+  padding: var(--page-top) var(--page-padding);
 }
 
 h1,
@@ -91,8 +107,8 @@ a {
   display: inline-block;
   padding: 0.5rem 1rem;
   border: 0;
-  background: var(--color-accent);
-  color: var(--color-heading);
+  background: var(--color-button);
+  color: var(--color-on-button);
   font: inherit;
   text-decoration: none;
   cursor: pointer;

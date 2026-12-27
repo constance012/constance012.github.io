@@ -127,12 +127,14 @@ const channels = [
 
   li:has(a:hover),
   li:has(a:focus-visible) {
-    background: var(--color-accent);
+    background: var(--color-button);
   }
 
+  li:has(a:hover) h2,
+  li:has(a:focus-visible) h2,
   li:has(a:hover) p,
   li:has(a:focus-visible) p {
-    color: var(--color-heading);
+    color: var(--color-on-button);
   }
 
   li a:focus-visible {
@@ -140,7 +142,7 @@ const channels = [
   }
 
   li a:focus-visible::after {
-    outline: 3px solid var(--color-heading);
+    outline: 3px solid var(--color-on-button);
     outline-offset: -8px;
   }
 

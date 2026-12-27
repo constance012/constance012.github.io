@@ -53,12 +53,14 @@ const { href, heading } = Astro.props;
 
   a:hover .card,
   a:focus-visible .card {
-    background: var(--color-accent);
+    background: var(--color-button);
   }
 
+  a:hover h2,
+  a:focus-visible h2,
   a:hover p,
   a:focus-visible p {
-    color: var(--color-heading);
+    color: var(--color-on-button);
   }
 
   a:focus-visible .card {
@@ -78,7 +80,7 @@ const { href, heading } = Astro.props;
   }
 
   a:focus-visible .card {
-    outline: 3px solid var(--color-heading);
+    outline: 3px solid var(--color-on-button);
     outline-offset: -8px;
   }
 </style>

@@ -1,0 +1,21 @@
+---
+// A one-color icon drawn in text: # is a pixel. It takes the color of the text around it.
+interface Props {
+  rows: string[];
+  size: number;
+}
+
+const { rows, size } = Astro.props;
+const pixels = rows.flatMap((row, y) => [...row].flatMap((sign, x) => (sign === '#' ? [`M${x} ${y}h1v1h-1z`] : [])));
+---
+
+<svg
+  viewBox={`0 0 ${rows[0].length} ${rows.length}`}
+  width={size}
+  height={size}
+  fill="currentColor"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+>
+  <path d={pixels.join('')}></path>
+</svg>
