@@ -1,0 +1,86 @@
+---
+// The rifle from Motion Paradox. A click or Enter fires it: a muzzle flash and a small kick.
+import rifle from '../assets/rifle.png';
+// The frames stand side by side in one picture, each as wide as the picture is high. Any number works.
+import flash from '../assets/rifle-flash.png';
+
+const scale = 2;
+const frames = flash.width / flash.height;
+---
+
+<div class="rifle" data-rifle style={`--scale: ${scale}`}>
+  <img
+    src={rifle.src}
+    alt="Pixel art of a rifle from Motion Paradox"
+    width={rifle.width * scale}
+    height={rifle.height * scale}
+  />
+  <div
+    class="flash"
+    data-frames={frames}
+    style={`width: ${flash.height * scale}px; background-image: url(${flash.src})`}
+  >
+  </div>
+  <button type="button" aria-label="Fire the rifle" hidden></button>
+</div>
+
+<script>
+  import { lessMotion } from '../lib/animation';
+
+  const frameTime = 60;
+  /** A new shot has to wait this long, so quick clicks never flash more than three times a second. */
+  const reloadTime = 350;
+
+  const box = document.querySelector<HTMLElement>('[data-rifle]')!;
+  const picture = box.querySelector('img')!;
+  const flash = box.querySelector<HTMLElement>('.flash')!;
+  const button = box.querySelector('button')!;
+  const frames = Number(flash.dataset.frames);
+  let lastShot = -reloadTime;
+
+  function fire() {
+    if (performance.now() - lastShot < reloadTime) return;
+    lastShot = performance.now();
+    flash.animate(
+      { visibility: ['visible', 'visible'], backgroundPositionX: ['0', `${-frames * flash.offsetWidth}px`] },
+      { duration: frames * frameTime, easing: `steps(${frames})` },
+    );
+    picture.animate({ translate: ['0', '-8px', '-4px', '0'] }, { duration: 200, easing: 'steps(3)' });
+  }
+
+  if (!lessMotion) {
+    button.hidden = false;
+    button.addEventListener('click', fire);
+  }
+</script>
+
+<style>
+  .rifle {
+    position: relative;
+  }
+
+  img,
+  .flash {
+    image-rendering: pixelated;
+  }
+
+  /* The muzzle is 60 pixels from the left and 14 from the top of the drawing. */
+  .flash {
+    position: absolute;
+    left: calc(60px * var(--scale));
+    top: calc(14px * var(--scale));
+    aspect-ratio: 1;
+    translate: 0 -50%;
+    background-size: auto 100%;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  button {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+</style>

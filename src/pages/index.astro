@@ -1,10 +1,10 @@
 ---
-import rifle from '../assets/rifle.png';
 import BootScreen from '../components/BootScreen.astro';
 import CoverCycle from '../components/CoverCycle.astro';
 import Embers from '../components/Embers.astro';
 import HomeCard from '../components/HomeCard.astro';
 import PauseButton from '../components/PauseButton.astro';
+import Rifle from '../components/Rifle.astro';
 import TypingConsole from '../components/TypingConsole.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getGames } from '../lib/games';
@@ -23,13 +23,7 @@ const gpuCovers = (await getGpus()).flatMap(({ data }) => data.photos.slice(0, 1
     <div class="intro">
       <div class="name">
         <h1>Constance Anderson <span>Lam Van Quoc</span></h1>
-        <img
-          class="rifle"
-          src={rifle.src}
-          alt="Pixel art of a rifle from Motion Paradox"
-          width={rifle.width * 2}
-          height={rifle.height * 2}
-        />
+        <div class="rifle"><Rifle /></div>
       </div>
       <p class="role">Vietnamese game developer, GPU collector, and pixel art hobbyist.</p>
     </div>
@@ -73,6 +67,11 @@ const gpuCovers = (await getGpus()).flatMap(({ data }) => data.photos.slice(0, 1
 </BaseLayout>
 
 <style>
+  /* On a narrow phone, the muzzle flash reaches past the edge of the screen. */
+  :global(main) {
+    overflow-x: clip;
+  }
+
   .home {
     position: relative;
     display: grid;
@@ -96,7 +95,6 @@ const gpuCovers = (await getGpus()).flatMap(({ data }) => data.photos.slice(0, 1
   /* The middle of the drawing is 36px down the picture, and lines up with the middle of the name. */
   .rifle {
     margin-top: calc(0.575 * var(--name-size) - 36px);
-    image-rendering: pixelated;
   }
 
   h1 span {
