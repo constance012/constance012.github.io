@@ -1,6 +1,6 @@
 ---
 // A few dim squares that rise slowly behind the page, like embers. Change the amount here.
-const amount = 10;
+const amount = 20;
 
 /** Spreads the squares evenly but without a visible pattern: each step lands far from the one before. */
 const spread = (index: number, step: number, from: number, to: number) => from + ((index * step) % 1) * (to - from);
