@@ -1,0 +1,79 @@
+---
+// A few dim squares that rise slowly behind the page, like embers. Change the amount here.
+const amount = 10;
+
+/** Spreads the squares evenly but without a visible pattern: each step lands far from the one before. */
+const spread = (index: number, step: number, from: number, to: number) => from + ((index * step) % 1) * (to - from);
+
+const embers = Array.from({ length: amount }, (_, index) => {
+  const seconds = spread(index, 0.382, 26, 44);
+  return [
+    `left: ${spread(index, 0.618, 2, 96).toFixed(1)}%`,
+    `--size: ${index % 3 === 0 ? 3 : 2}`,
+    `--color: var(--${index % 2 === 0 ? 'red' : 'purple'})`,
+    `--drift: ${spread(index, 0.755, -5, 5).toFixed(1)}rem`,
+    `animation-duration: ${seconds.toFixed(1)}s`,
+    // Starts somewhere along the way, so they are already spread out when the page opens.
+    `animation-delay: ${(-seconds * spread(index, 0.555, 0, 1)).toFixed(1)}s`,
+  ].join('; ');
+});
+---
+
+<div class="embers" aria-hidden="true">
+  {embers.map((style) => <span style={style} />)}
+</div>
+
+<style>
+  /* Text stays readable even with a square right behind it, so keep these colors close to the background. */
+  .embers {
+    --red: #582838;
+    --purple: #382848;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  :global([data-theme='light']) .embers {
+    --red: #c89898;
+    --purple: #d8d8d8;
+  }
+
+  span {
+    position: absolute;
+    top: 100%;
+    width: calc(var(--size) * var(--pixel));
+    aspect-ratio: 1;
+    background: var(--color);
+    animation: rise linear infinite;
+  }
+
+  :global([data-paused]) span {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .embers {
+      display: none;
+    }
+  }
+
+  /* Without scripts the pause button does not work, so nothing may move. */
+  @media (scripting: none) {
+    .embers {
+      display: none;
+    }
+  }
+
+  @keyframes rise {
+    75% {
+      opacity: 1;
+    }
+
+    to {
+      translate: var(--drift) -100vh;
+      opacity: 0;
+    }
+  }
+</style>
