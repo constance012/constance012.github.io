@@ -1,5 +1,5 @@
 ---
-// A few dim squares that rise slowly behind the page like embers: they sway, shrink and burn out on the way up.
+// A few dim squares that rise behind the page like embers: they sway, shrink and burn out on the way up.
 // Change the amount here.
 const amount = 20;
 ---
@@ -48,8 +48,8 @@ const amount = 20;
 <style>
   /* Text stays readable even with a square right behind it, so keep these colors close to the background. */
   .embers {
-    --red: #582838;
-    --purple: #382848;
+    --color-1: #582838;
+    --color-2: #382848;
     position: fixed;
     inset: 0;
     z-index: -1;
@@ -58,8 +58,8 @@ const amount = 20;
   }
 
   :global([data-theme='light']) .embers {
-    --red: #c89898;
-    --purple: #d8d8d8;
+    --color-1: #d8c8a8;
+    --color-2: #d8b868;
   }
 
   /* The script sets how long the way up takes. Until then, they wait below the window. */
@@ -68,14 +68,14 @@ const amount = 20;
     top: 100%;
     width: calc(var(--size) * var(--pixel));
     aspect-ratio: 1;
-    background: var(--red);
+    background: var(--color-1);
     animation:
       rise linear infinite,
       sway ease-in-out infinite;
   }
 
   span:nth-child(even) {
-    background: var(--purple);
+    background: var(--color-2);
   }
 
   :global([data-paused]) span {
