@@ -28,7 +28,7 @@ const frames = flash.width / flash.height;
 </div>
 
 <script>
-  import { lessMotion } from '../lib/animation';
+  import { lessMotion, random } from '../lib/animation';
 
   const frameTime = 60;
   /** A new shot has to wait this long, so quick clicks never flash more than three times a second. */
@@ -41,7 +41,6 @@ const frames = flash.width / flash.height;
   /** The shell's flight: speeds in pixels per second, where up and left are negative. */
   const flightTime = 0.6;
   const gravity = 1500;
-  const random = (from: number, to: number) => from + Math.random() * (to - from);
 
   const box = document.querySelector<HTMLElement>('[data-rifle]')!;
   const gun = box.querySelector<HTMLElement>('.gun')!;

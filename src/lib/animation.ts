@@ -3,6 +3,9 @@
 /** True when the device asks for less motion. The home page then stands still. */
 export const lessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/** A random number between these two. */
+export const random = (from: number, to: number) => from + Math.random() * (to - from);
+
 let running = Promise.resolve();
 let resume = () => {};
 
