@@ -38,12 +38,13 @@ const { image, alt, heading, details, href, headingLevel: Heading = 'h2', isPhot
     height: auto;
     aspect-ratio: 63 / 50; /* The shape of itch.io covers. */
     object-fit: contain;
-    background: var(--color-background);
+    padding: var(--pixel); /* A thin frame in the color of the card, so every cover has a visible edge. */
   }
 
   .photo :global(img) {
     aspect-ratio: 1;
     object-fit: cover;
+    padding: 0;
   }
 
   div {
