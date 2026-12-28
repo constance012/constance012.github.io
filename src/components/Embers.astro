@@ -9,40 +9,73 @@ const amount = 20;
 </div>
 
 <script>
-  import { random } from '../lib/animation';
+  import { lessMotion, nextFrame, random } from '../lib/animation';
 
-  const embers = [...document.querySelectorAll<HTMLElement>('.embers span')];
+  /** When an ember turns the other way, as shares of its way up. Not evenly spaced, so there is no steady beat. */
+  const turnTimes = [0, 0.14, 0.31, 0.45, 0.63, 0.8, 1];
+  /** From here on, it fades. */
+  const fadeStart = 0.7;
+  /** How large it still is at the end. */
+  const endScale = 0.2;
+  /** The longest step between two frames, in seconds, so nothing jumps after the page was in the background. */
+  const longestStep = 0.1;
 
-  embers.forEach((ember, index) => {
-    const seconds = random(5, 10);
-    ember.style.animationDuration = `${seconds}s`;
+  const elements = [...document.querySelectorAll<HTMLElement>('.embers span')];
+  const embers = elements.map((element, index) => ({
+    element,
+    seconds: random(5, 10),
     // Starts somewhere along the way, so they are already spread out when the page opens.
-    ember.style.animationDelay = `${-seconds * ((index * 0.618) % 1)}s`;
-
-    choosePath(ember, index);
-    ember.addEventListener('animationiteration', (event) => {
-      if (event.animationName.includes('rise')) choosePath(ember, index);
-    });
-  });
+    progress: (index * 0.618) % 1,
+    ...choosePath(element, index),
+  }));
 
   /** Gives an ember a new random path. Runs again each time it starts over at the bottom. */
-  function choosePath(ember: HTMLElement, index: number) {
-    const set = (name: string, value: string) => ember.style.setProperty(name, value);
+  function choosePath(element: HTMLElement, index: number) {
     // Everyone stays in a column of their own, so they never gather in one place.
-    set('left', `${((index + Math.random()) / embers.length) * 100}%`);
-    set('--size', `${random(2, 3.5)}`);
-    // How far it gets before it burns out, as a share of the window's height.
-    set('--height', `${random(60, 88)}svh`);
+    element.style.left = `${((index + Math.random()) / elements.length) * 100}%`;
+    element.style.setProperty('--size', `${random(2, 3.5)}`);
 
     // Turns the other way at every point, each time by a different distance.
     let side = Math.random() < 0.5 ? -1 : 1;
-    let x = 0;
-    for (let turn = 1; turn <= 6; turn++) {
-      x += side * random(1, 5);
+    const turns = [0];
+    while (turns.length < turnTimes.length) {
+      turns.push(turns.at(-1)! + side * random(1, 5));
       side = -side;
-      set(`--turn-${turn}`, `${x}rem`);
+    }
+    // The height is how far it gets before it burns out, as a share of the window's height.
+    return { height: random(60, 88), turns };
+  }
+
+  function draw({ element, progress, height, turns }: (typeof embers)[number]) {
+    const next = turnTimes.findIndex((time) => time > progress);
+    const from = turnTimes[next - 1];
+    const part = (progress - from) / (turnTimes[next] - from);
+    // Slow at both turns, fast in between.
+    const x = turns[next - 1] + (turns[next] - turns[next - 1]) * part * part * (3 - 2 * part);
+    const scale = 1 - (1 - endScale) * progress;
+    element.style.transform = `translate3d(${x}rem, ${-height * progress}svh, 0) scale(${scale})`;
+    element.style.opacity = `${Math.min(1, (1 - progress) / (1 - fadeStart))}`;
+  }
+
+  // Moved here and not by a CSS animation: an iPhone skipped most frames of those, while the rest of the page ran well.
+  async function rise() {
+    let last = performance.now();
+    while (true) {
+      const now = await nextFrame();
+      const step = Math.min(Math.max(now - last, 0) / 1000, longestStep);
+      last = now;
+      embers.forEach((ember, index) => {
+        ember.progress += step / ember.seconds;
+        if (ember.progress >= 1) {
+          ember.progress %= 1;
+          Object.assign(ember, choosePath(ember.element, index));
+        }
+        draw(ember);
+      });
     }
   }
+
+  if (!lessMotion) rise();
 </script>
 
 <style>
@@ -61,74 +94,23 @@ const amount = 20;
     --color-2: #d8b868;
   }
 
-  /* The script sets how long the way up takes. Until then, they wait below the window. */
+  /* The script moves them. Until then, and without scripts, they wait below the window. */
   span {
     position: absolute;
     top: 100%;
     width: calc(var(--size) * var(--pixel));
     aspect-ratio: 1;
     background: var(--color-1);
-    animation:
-      rise linear infinite,
-      sway ease-in-out infinite;
+    will-change: transform, opacity;
   }
 
   span:nth-child(even) {
     background: var(--color-2);
   }
 
-  :global([data-paused]) span {
-    animation-play-state: paused;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .embers {
       display: none;
-    }
-  }
-
-  /* Without scripts the pause button does not work, so nothing may move. */
-  @media (scripting: none) {
-    .embers {
-      display: none;
-    }
-  }
-
-  @keyframes rise {
-    70% {
-      opacity: 1;
-    }
-
-    to {
-      transform: translateY(calc(-1 * var(--height))) scale(0.2);
-      opacity: 0;
-    }
-  }
-
-  /* The turns are not evenly spaced, so the swaying has no steady beat. */
-  @keyframes sway {
-    14% {
-      translate: var(--turn-1);
-    }
-
-    31% {
-      translate: var(--turn-2);
-    }
-
-    45% {
-      translate: var(--turn-3);
-    }
-
-    63% {
-      translate: var(--turn-4);
-    }
-
-    80% {
-      translate: var(--turn-5);
-    }
-
-    to {
-      translate: var(--turn-6);
     }
   }
 </style>
