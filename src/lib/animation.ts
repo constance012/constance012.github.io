@@ -22,6 +22,13 @@ export async function wait(milliseconds: number) {
   await running;
 }
 
+/** Waits for the next frame, and then for as long as the page is paused. Returns the frame's time in milliseconds. */
+export async function nextFrame() {
+  const time = await new Promise<number>(requestAnimationFrame);
+  await running;
+  return time;
+}
+
 /** Settles once the loading animation is over, or at once when it does not play. */
 export const bootFinished = new Promise<void>((resolve) => {
   if (!document.documentElement.classList.contains('booting')) return resolve();
