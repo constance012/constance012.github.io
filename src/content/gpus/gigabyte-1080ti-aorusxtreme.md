@@ -1,7 +1,7 @@
 ---
 name: GeForce GTX 1080 Ti
 releaseYear: 2017
-summary: One of the most loved flagships, in one of its most extreme versions.
+summary: One of the most loved flagships, and still the card I use every day.
 ---
 
 ## History
@@ -10,7 +10,7 @@ The GTX 1080 Ti came out in 2017 with 11 GB of memory, at $699 for NVIDIA's own 
 
 ## For collectors
 
-Many players kept their 1080 Ti for years, which gave it a reputation as a card that refused to grow old. The Aorus Xtreme is a top model of that legend, and it looks the part.
+Many players kept their 1080 Ti for years, which gave it a reputation as a card that refused to grow old. I am one of them: this card still runs in the computer I use every day. The Aorus Xtreme is a top model of that legend, and it looks the part.
 
 ## Rarity
 
