@@ -1,7 +1,7 @@
 ---
 name: Radeon RX 480
 releaseYear: 2016
-summary: An affordable card with a devil on its back and three fans on its front.
+summary: AMD's promise of affordable virtual reality, dressed as a red devil.
 ---
 
 ## History
