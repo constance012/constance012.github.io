@@ -2,7 +2,7 @@
 name: GeForce GTX 690
 variant: NVIDIA reference design
 releaseYear: 2012
-summary: Two graphics chips on one card, in a shell built like a trophy.
+summary: Two flagship chips on one card, from an era that has since ended.
 ---
 
 ## History
