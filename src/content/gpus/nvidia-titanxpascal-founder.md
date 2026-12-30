@@ -2,7 +2,7 @@
 name: TITAN X (Pascal)
 variant: NVIDIA reference design
 releaseYear: 2016
-summary: A TITAN that only NVIDIA sold, with two different names on it.
+summary: The first TITAN to drop the GeForce name, unveiled to AI researchers at Stanford.
 ---
 
 ## History
