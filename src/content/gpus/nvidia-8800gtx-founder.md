@@ -2,7 +2,7 @@
 name: GeForce 8800 GTX
 variant: NVIDIA reference design
 releaseYear: 2006
-summary: The first DirectX 10 card, and one of the most important in GPU history.
+summary: The pioneer of DirectX 10 and CUDA, a historical relic and a true legend.
 ---
 
 ## History
@@ -11,7 +11,7 @@ The 8800 GTX launched on November 8, 2006 for $599 as the world's first DirectX 
 
 ## For collectors
 
-Few cards mark a turning point as clearly as this one. TechPowerUp found it about 50 to 100 percent faster than the previous flagship and called it the fastest card on the planet. It also shows how large cards were starting to get, at 27 cm long and with two power plugs.
+Few cards mark a turning point as clearly as this one. TechPowerUp found it about 50 to 100 percent faster than the previous flagship and called it the fastest card on the planet. In November 2026, NVIDIA celebrated its 20th anniversary with a demo on Steam called "20 Years of a Legend".
 
 ## Rarity
 
