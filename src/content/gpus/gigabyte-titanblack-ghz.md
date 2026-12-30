@@ -1,7 +1,7 @@
 ---
 name: GeForce GTX TITAN Black
 releaseYear: 2014
-summary: A flagship that came with a second cooler in the box.
+summary: Kepler at its fullest, and one of the last TITANs of the GeForce family.
 ---
 
 ## History
