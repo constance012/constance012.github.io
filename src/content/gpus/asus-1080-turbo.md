@@ -1,7 +1,7 @@
 ---
 name: GeForce GTX 1080
 releaseYear: 2016
-summary: The first Pascal gaming card, with a simple single-fan cooler.
+summary: The card that began Pascal, one of NVIDIA's biggest steps forward.
 ---
 
 ## History

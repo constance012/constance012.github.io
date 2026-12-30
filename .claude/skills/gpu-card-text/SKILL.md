@@ -55,7 +55,10 @@ summary: The first DirectX 11 card for less than $100.
 
 - `name`: the full product name without the brand, such as `GeForce GTX 750 Ti`.
 - `releaseYear`: the year this model came out.
-- `summary`: one short sentence with the most interesting thing about the card. It is also shown on the collection page.
+- `summary`: one short sentence, also shown on the collection page. Say what the card means in GPU history, such as a
+  first, the start or end of a generation, or a lasting legacy: `The world's first DirectX 11 GPU, and the last great
+  legacy of ATI.` Mention a quirk of this version, such as its cooler or a button, only when the model has no
+  significant place in history.
 - `variant`: optional, only when the spreadsheet's wording does not suit the website.
 - Any other field stops the build.
 
