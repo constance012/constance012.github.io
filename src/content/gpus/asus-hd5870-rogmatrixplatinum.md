@@ -1,7 +1,7 @@
 ---
 name: Radeon HD 5870
 releaseYear: 2010
-summary: An overclocker's card with a rescue button for when you go too far.
+summary: The world's first DirectX 11 GPU, and the last great legacy of ATI.
 ---
 
 ## History
