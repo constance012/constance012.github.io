@@ -1,7 +1,7 @@
 ---
 name: GeForce GTX 980 Ti
 releaseYear: 2015
-summary: The Maxwell flagship, with a metal three-fan cooler.
+summary: The last great card of the Maxwell generation, and a favorite of overclockers.
 ---
 
 ## History
