@@ -1,7 +1,7 @@
 ---
 name: GeForce GTX TITAN
 releaseYear: 2013
-summary: The first TITAN, sold with a water block instead of a fan.
+summary: The card that started the TITAN name, with a chip from the world of supercomputers.
 ---
 
 ## History
