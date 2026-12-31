@@ -2,6 +2,8 @@
 name: Radeon RX 480
 releaseYear: 2016
 summary: AMD's promise of affordable virtual reality, dressed as a red devil.
+rarity: Uncommon
+specsUrl: https://www.techpowerup.com/gpu-specs/radeon-rx-480.c2848
 ---
 
 ## History

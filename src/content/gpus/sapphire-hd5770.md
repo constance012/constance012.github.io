@@ -2,6 +2,8 @@
 name: Radeon HD 5770
 releaseYear: 2009
 summary: The card that brought DirectX 11 to everyone else.
+rarity: Rare
+specsUrl: https://www.techpowerup.com/gpu-specs/radeon-hd-5770.c250
 ---
 
 ## History
@@ -14,4 +16,4 @@ It was a favorite of its time, from the last generation sold under the ATI name,
 
 ## Rarity
 
-**Uncommon, and rare as a complete set.** Many were sold, so the card alone is easy to find. A fully working one that is complete in box, with its manual, driver disc and accessories, is not. The same red-haired character appears on the cooler and the box, and a label in Japanese shows that this one was sold in Japan.
+**Rare.** Many were sold, so the card alone is easy to find. A fully working one that is complete in box, with its manual, driver disc and accessories, is not. The same red-haired character appears on the cooler and the box, and a label in Japanese shows that this one was sold in Japan.

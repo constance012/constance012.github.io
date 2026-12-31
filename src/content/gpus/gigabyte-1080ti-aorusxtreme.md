@@ -2,6 +2,9 @@
 name: GeForce GTX 1080 Ti
 releaseYear: 2017
 summary: One of the most loved flagships, and still the card I use every day.
+rarity: Uncommon
+legend: true
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gtx-1080-ti.c2877
 ---
 
 ## History

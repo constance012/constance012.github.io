@@ -2,6 +2,8 @@
 name: GeForce GT 730
 releaseYear: 2014
 summary: A small HP office card with a bright red fan, meant to stay hidden inside plain computers.
+rarity: Common
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gt-730.c1988
 ---
 
 ## History

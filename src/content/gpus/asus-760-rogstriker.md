@@ -2,6 +2,8 @@
 name: GeForce GTX 760
 releaseYear: 2014
 summary: A mid-range card dressed as a flagship, with a logo that shows how hard it works.
+rarity: Rare
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gtx-760.c1857
 ---
 
 ## History
@@ -14,4 +16,4 @@ Special editions are usually built around the fastest chip, so a mid-range card 
 
 ## Rarity
 
-**Rare in this form.** The GTX 760 itself is common, but usually in simpler versions with 2 GB. The Striker came late, about ten months after the first GTX 760 cards, and only months before the next generation. Reviews from the time mostly cover the Platinum, so the standard version is easy to overlook. Its box is missing, so a complete set would rate higher.
+**Rare.** The GTX 760 itself is common, but usually in simpler versions with 2 GB. The Striker came late, about ten months after the first GTX 760 cards, and only months before the next generation. Reviews from the time mostly cover the Platinum, so the standard version is easy to overlook. Its box is missing, so a complete set would rate higher.

@@ -2,6 +2,8 @@
 name: GeForce GTX 750 Ti
 releaseYear: 2014
 summary: The first Maxwell card, and proof that fast enough can also be small.
+rarity: Uncommon
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gtx-750-ti.c2548
 ---
 
 ## History
@@ -14,4 +16,4 @@ It turned plain office PCs into gaming PCs, which earned it a loyal following. T
 
 ## Rarity
 
-**Rare in this form.** The 750 Ti itself is common, but low-profile versions are far harder to find. This one also fits two fans side by side, an unusual cooler for such a small board, and the card still runs, though its box is gone.
+**Uncommon.** The 750 Ti itself is common, but low-profile versions are far harder to find. This one also fits two fans side by side, an unusual cooler for such a small board, and the card still runs, though its box is gone.

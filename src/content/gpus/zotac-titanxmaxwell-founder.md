@@ -3,6 +3,8 @@ name: GeForce GTX TITAN X
 variant: NVIDIA reference design
 releaseYear: 2015
 summary: The largest Maxwell chip, with a then unusual 12 GB of memory.
+rarity: Uncommon
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gtx-titan-x.c2632
 ---
 
 ## History

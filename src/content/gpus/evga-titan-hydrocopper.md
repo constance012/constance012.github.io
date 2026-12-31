@@ -2,6 +2,9 @@
 name: GeForce GTX TITAN
 releaseYear: 2013
 summary: The card that started the TITAN name, with a chip from the world of supercomputers.
+rarity: Very Rare
+legend: true
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gtx-titan.c1996
 ---
 
 ## History
@@ -14,4 +17,4 @@ This is the card that started the TITAN name. The Hydro Copper has no fan at all
 
 ## Rarity
 
-**Very rare.** The TITAN was already a $999 card for a small group of buyers. This version was only for those among them who also built their own water cooling. Many water-cooled cards were converted by their owners, but this one left the factory that way. It does not have its box, which would make it rarer still.
+**Very Rare.** The TITAN was already a $999 card for a small group of buyers. This version was only for those among them who also built their own water cooling. Many water-cooled cards were converted by their owners, but this one left the factory that way. It does not have its box, which would make it rarer still.

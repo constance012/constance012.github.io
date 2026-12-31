@@ -2,6 +2,8 @@
 name: GeForce GTX 770
 releaseYear: 2013
 summary: An overclocker's card in white, down to the circuit board.
+rarity: Rare
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gtx-770.c1856
 ---
 
 ## History
@@ -14,4 +16,4 @@ Hall of Fame is the brand's top line, made for people who push their cards to th
 
 ## Rarity
 
-**Rare in this form.** The GTX 770 itself is easy to find, but the Hall of Fame was a costlier version for a small group of overclockers. Cards made to be pushed to their limit did not always have an easy life, and this one is fully working. Its box is missing, so a complete set would rate higher.
+**Rare.** The GTX 770 itself is easy to find, but the Hall of Fame was a costlier version for a small group of overclockers. Cards made to be pushed to their limit did not always have an easy life, and this one is fully working. Its box is missing, so a complete set would rate higher.

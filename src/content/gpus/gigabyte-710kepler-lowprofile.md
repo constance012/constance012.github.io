@@ -2,6 +2,8 @@
 name: GeForce GT 710
 releaseYear: 2016
 summary: A 19-watt card that kept old PCs connected to a screen.
+rarity: Common
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gt-710.c3027
 ---
 
 ## History

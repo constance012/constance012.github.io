@@ -6,6 +6,9 @@ import { z } from 'astro/zod';
 /** The sections of the games page, in the order they appear. */
 export const gameSections = ['Uplive', 'Personal'] as const;
 
+/** How hard a graphics card is to find, rarest first. */
+export const rarities = ['Exceptionally Rare', 'Very Rare', 'Rare', 'Uncommon', 'Common'] as const;
+
 const games = defineCollection({
   loader: glob({ base: './src/content/games', pattern: '**/*.md' }),
   schema: ({ image }) =>
@@ -64,6 +67,12 @@ const gpuStories = defineCollection({
     variant: z.string().optional(),
     releaseYear: z.number().int(),
     summary: z.string(),
+    /** The text under Rarity starts with the same level in bold. */
+    rarity: z.enum(rarities),
+    /** Puts the card in the Legends row, for cards with a significant place in history. */
+    legend: z.boolean().default(false),
+    /** The model's page in the TechPowerUp GPU database. */
+    specsUrl: z.url(),
   }),
 });
 

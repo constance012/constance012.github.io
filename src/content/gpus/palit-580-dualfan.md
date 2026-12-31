@@ -2,6 +2,8 @@
 name: GeForce GTX 580
 releaseYear: 2010
 summary: "Fermi done right: the flagship that fixed the GTX 480."
+rarity: Rare
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gtx-580.c270
 ---
 
 ## History
@@ -14,4 +16,4 @@ It marks the peak of the Fermi generation. Palit also replaced NVIDIA's single-f
 
 ## Rarity
 
-**Rare in this form.** Most people picture the GTX 580 with NVIDIA's single-fan cooler. Palit's version, with two orange fans in a dark shroud with gold stripes, is a much less common sight. The GTX 580 also ran hot, so one that still runs after more than fifteen years, with this cooler in place, is a good find even without its box.
+**Rare.** Most people picture the GTX 580 with NVIDIA's single-fan cooler. Palit's version, with two orange fans in a dark shroud with gold stripes, is a much less common sight. The GTX 580 also ran hot, so one that still runs after more than fifteen years, with this cooler in place, is a good find even without its box.
