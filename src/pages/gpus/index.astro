@@ -1,6 +1,7 @@
 ---
 import graphicsCardIcon from '../../assets/about/hobbies.gif';
 import EntryCard from '../../components/EntryCard.astro';
+import GpuFilters from '../../components/GpuFilters.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getGpus } from '../../lib/gpus';
@@ -17,6 +18,7 @@ const gpus = await getGpus();
         : 'The collection is on its way. Come back soon.'
     }
   </PageIntro>
+  {gpus.length > 0 && <GpuFilters gpus={gpus} />}
   <div data-lineups>
     {
       getLineups(gpus).map((lineup) => (
