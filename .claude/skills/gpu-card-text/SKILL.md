@@ -42,6 +42,8 @@ The file name is the Card ID in lowercase, with every run of other signs turned 
 name: Radeon HD 5670
 releaseYear: 2010
 summary: The first DirectX 11 card for less than $100.
+rarity: Rare
+specsUrl: https://www.techpowerup.com/gpu-specs/radeon-hd-5670.c248
 ---
 
 ## History
@@ -59,6 +61,12 @@ summary: The first DirectX 11 card for less than $100.
   first, the start or end of a generation, or a lasting legacy: `The world's first DirectX 11 GPU, and the last great
   legacy of ATI.` Mention a quirk of this version, such as its cooler or a button, only when the model has no
   significant place in history.
+- `rarity`: one of the levels in step 4, spelled the same. The GPU page filters and sorts by it.
+- `specsUrl`: the model's page in the TechPowerUp GPU database, not the page of one brand's version. Find it with a web
+  search. TechPowerUp refuses automated visits, so do not open it. If the search does not show the exact page, ask the
+  user to check the link.
+- `legend`: optional. `legend: true` puts the card in the Legends row. Only the user decides this. Suggest it for a card
+  that changed GPU history.
 - `variant`: optional, only when the spreadsheet's wording does not suit the website.
 - Any other field stops the build.
 
@@ -67,7 +75,8 @@ summary: The first DirectX 11 card for less than $100.
 **For collectors** (2 or 3 sentences): why someone would want it, such as its looks, its place in a generation, or an
 unusual idea behind it. Looks and history matter more here than speed.
 
-**Rarity** (3 to 5 sentences): starts with the rating in bold, then the reasons.
+**Rarity** (3 to 5 sentences): starts with the level in bold, then the reasons. The build stops when it differs from
+`rarity`.
 
 Style: plain, short sentences for readers who may not know graphics cards. Explain a technical term or leave it out. No
 marketing words. Read two existing files first and match them, without reusing their sentences.
@@ -76,21 +85,24 @@ marketing words. Read two existing files first and match them, without reusing t
 
 | Rating | Meaning |
 |--------|---------|
-| Common | Sold in large numbers and easy to find in this version |
+| Exceptionally Rare | A limited edition or an unreleased concept |
+| Very Rare | A small group of buyers, and something hardly any other card has |
+| Rare | Few were sold, few are left in this state, or the version is hard to find |
 | Uncommon | The model is easy to find, but this version or its cooler less so |
-| Rare in this form | A common model in a version that is hard to find |
-| Rare | Few were sold, or few are left in this state |
-| Very rare | A small group of buyers, and something hardly any other card has |
+| Common | Sold in large numbers and easy to find in this version |
+
+Use only these levels, with nothing added. When something raises the rarity clearly, such as a complete box, move the card
+up one full level. A common budget model stays Uncommon when only its form is unusual, such as the low-profile GT 430.
 
 Weigh all of these:
 
-- **Version and cooler.** This matters most. A GT 430 is common, but a low-profile one with two fans is hard to find.
+- **Version and cooler.** This matters most. A GT 430 is common, but a low-profile one with two fans is not.
 - **Number sold:** price, time on sale, and who bought it.
 - **Overall condition.** It can only raise the rarity. `Fully Functional` counts in the card's favour, because an old
   card that still works is harder to find, above all if the model ran hot. With any other value, leave the condition out
   of the paragraph and rate the card as if it were not known. A fault never lowers the rating.
 - **Box.** `Complete in box` raises the rarity, most of all for cheap cards, whose boxes were usually thrown away. It
-  can be part of the rating: `Uncommon, and rare as a complete set.` Always mention the box, also when it is missing.
+  can lift a card one level: the complete HD 5770 is Rare instead of Uncommon. Always mention the box, also when it is missing.
 
 Keep it true:
 
@@ -116,4 +128,4 @@ The rating is a judgement, so compare it with the cards already rated and keep t
 ## When a card changes
 
 The page's details update by themselves, but the text does not. If the condition or box changed, update the Rarity
-paragraph and look at the rating again. If a card left the website, keep its file, so the text is there if it returns.
+paragraph and look at the level again, also in `rarity`. If a card left the website, keep its file, so the text is there if it returns.
