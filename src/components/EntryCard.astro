@@ -1,8 +1,10 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
 
-interface Props {
+/** Any other attribute, such as data-year, goes on the list item. */
+interface Props extends Omit<HTMLAttributes<'li'>, 'class'> {
   image: ImageMetadata;
   alt: string;
   heading: string;
@@ -15,10 +17,10 @@ interface Props {
   isPhoto?: boolean;
 }
 
-const { image, alt, heading, details, href, headingLevel: Heading = 'h2', isPhoto } = Astro.props;
+const { image, alt, heading, details, href, headingLevel: Heading = 'h2', isPhoto, ...attributes } = Astro.props;
 ---
 
-<li class:list={['pixel-corners', { photo: isPhoto }]}>
+<li class:list={['pixel-corners', { photo: isPhoto }]} {...attributes}>
   <Image src={image} alt={alt} width={640} />
   <div>
     <Heading class="heading">{href ? <a href={href}>{heading}</a> : heading}</Heading>

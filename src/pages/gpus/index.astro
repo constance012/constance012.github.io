@@ -4,6 +4,7 @@ import EntryCard from '../../components/EntryCard.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getGpus } from '../../lib/gpus';
+import { getLineups } from '../../lib/lineups';
 
 const gpus = await getGpus();
 ---
@@ -16,20 +17,48 @@ const gpus = await getGpus();
         : 'The collection is on its way. Come back soon.'
     }
   </PageIntro>
-  <ul class="entries">
+  <div data-lineups>
     {
-      gpus.map(({ id, data, name, variant, summary, year }) => (
-        <EntryCard
-          href={`/gpus/${id}/`}
-          image={data.photos[0]}
-          alt={`Photo of the ${name}`}
-          isPhoto
-          heading={name}
-          details={[variant, year, data.vram].filter(Boolean).join(', ')}
-        >
-          <p>{summary}</p>
-        </EntryCard>
+      getLineups(gpus).map((lineup) => (
+        <section id={lineup.id}>
+          <h2>{lineup.name}</h2>
+          <ul class="scroll-row">
+            {lineup.cards.map(({ id, data, name, variant, summary, year, rarity }) => (
+              <EntryCard
+                href={`/gpus/${id}/`}
+                image={data.photos[0]}
+                alt={`Photo of the ${name}`}
+                isPhoto
+                heading={name}
+                headingLevel="h3"
+                details={[variant, year, data.vram, rarity].filter(Boolean).join(', ')}
+                data-id={id}
+                data-name={name}
+                data-year={year}
+                data-rarity={rarity}
+                data-chip={data.chipMaker}
+                data-brand={data.brand}
+              >
+                <p>{summary}</p>
+              </EntryCard>
+            ))}
+          </ul>
+        </section>
       ))
     }
-  </ul>
+  </div>
 </BaseLayout>
+
+<style>
+  section {
+    scroll-margin-top: 6rem; /* Keeps the heading below the menu when a link leads here. */
+  }
+
+  section + section {
+    margin-top: 2.5rem;
+  }
+
+  .scroll-row {
+    --item-width: 19rem; /* Four cards fit beside each other on a wide screen. */
+  }
+</style>
