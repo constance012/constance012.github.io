@@ -24,6 +24,7 @@ const gpus = await getGpus();
       getLineups(gpus).map((lineup) => (
         <section id={lineup.id}>
           <h2>{lineup.name}</h2>
+          <p class="about">{lineup.about}</p>
           <ul class="scroll-row">
             {lineup.cards.map(({ id, data, name, variant, summary, year, rarity }) => (
               <EntryCard
@@ -58,6 +59,11 @@ const gpus = await getGpus();
 
   section + section {
     margin-top: 2.5rem;
+  }
+
+  .about {
+    max-width: none; /* Wraps only when the screen is too narrow. */
+    margin-top: 0.25rem;
   }
 
   .scroll-row {
