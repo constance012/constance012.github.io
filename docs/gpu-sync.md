@@ -34,7 +34,7 @@ They are in Google Drive, under **My Drive > Personal > Website Syncs**.
 - **Do not wait 15 minutes:** run `updateWebsiteSheet` in Apps Script.
 - **Publish by hand:** on GitHub, open **Actions > Build and publish > Run workflow**.
 - **Do not change a Card ID** that is on the website. It names the photo folder, the text file and the page address.
-- **Rows on the GPU page** fill themselves from the model, variant and box in the spreadsheet. A row appears once two cards fit it. The rules are in `src/lib/lineups.ts`. Only Legends is chosen by hand, with `legend: true` in the card's text file.
+- **Rows on the GPU page** fill themselves from the model, variant and box in the spreadsheet. A row appears once two cards fit it. The rules are in `src/lib/lineups.ts`. Only Legends and Dual-GPU are chosen by hand, with `legend: true` or `dualGpu: true` in the card's text file.
 - **Card texts** are in `src/content/gpus/`, not in Google. A card without one shows its details only. To add or change one, ask Claude Code. It follows the `gpu-card-text` skill in this project.
 - **Move or rename the photo folders:** change the names at the top of the script in Apps Script. The next run moves **Live GPU Photos**, and puts it back if it was moved by hand. Move the other two yourself.
 
