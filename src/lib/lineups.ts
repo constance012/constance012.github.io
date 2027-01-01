@@ -24,43 +24,43 @@ const lineups: Lineup[] = [
   {
     id: 'titans',
     name: 'Titans',
-    about: "NVIDIA's most ambitious cards, in a line named after the Titan supercomputer.",
+    about: "NVIDIA's most ambitious flagships, in a line named after the Titan supercomputer.",
     fits: ({ data }) => /\btitan/i.test(data.model),
   },
   {
     id: 'dual-gpu',
     name: 'Dual-GPU',
-    about: 'Two graphics chips on one board, from the years when one was not enough.',
+    about: 'A rare and unusual breed that has always caught the eye of collectors.',
     fits: ({ data }) => /^2 ×/.test(data.memoryBus ?? ''),
   },
   {
     id: 'republic-of-gamers',
     name: 'Republic of Gamers',
-    about: 'The name ASUS has given its boldest gaming hardware since 2006.',
+    about: "ASUS's flagship line and proudest work since 2006, made “For Those Who Dare”.",
     fits: inVariant(/\bROG\b|republic of gamers/i),
   },
   {
     id: 'hall-of-fame',
     name: 'Hall of Fame',
-    about: "Galax's overclocking line since 2011, dressed in white and made to break records.",
+    about: "Galax's flagship line since 2011, with overbuilt power delivery for extreme overclocking.",
     fits: inVariant(/\bHOF\b|hall of fame/i),
   },
   {
     id: 'lightning',
     name: 'Lightning',
-    about: "MSI's cards for extreme overclocking, chasing records since 2009.",
+    about: "MSI's top-of-the-line cards since 2009, a long-running legacy “Built to be perfect”.",
     fits: inVariant(/\blightning\b/i),
   },
   {
     id: 'twin-frozr',
     name: 'Twin Frozr',
-    about: 'The two-fan cooler MSI introduced in 2009, which became the face of its gaming cards.',
+    about: "MSI's signature cooler since 2009, and the face of its gaming cards.",
     fits: inVariant(/\btwin frozr\b/i),
   },
   {
     id: 'complete-in-box',
     name: 'Complete in Box',
-    about: 'Still with the box and accessories that most owners threw away long ago.',
+    about: 'The way collectors hope to find them, with the box and accessories most owners threw away.',
     fits: ({ data }) => /^complete in box$/i.test(data.box ?? ''),
   },
   {
@@ -72,7 +72,7 @@ const lineups: Lineup[] = [
   {
     id: 'low-profile',
     name: 'Low Profile',
-    about: 'Half-height cards that gave slim office and living room PCs a new life.',
+    about: 'Half-height cards that revived slim office PCs, and suit ITX and small form factor builds.',
     fits: inVariant(/\blow[ -]profile\b/i),
   },
 ];
