@@ -159,6 +159,25 @@ img {
   );
 }
 
+/* A row that scrolls sideways and runs to the screen edges. The next item is always partly visible on a phone. */
+.scroll-row {
+  --item-width: 18rem;
+  display: flex;
+  gap: 1rem;
+  margin: 1rem calc(-1 * var(--page-padding)) 0;
+  padding: 0.5rem var(--page-padding) 1rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--page-padding);
+  scrollbar-color: var(--color-accent) var(--color-surface);
+}
+
+.scroll-row > li {
+  flex: 0 0 min(75%, var(--item-width));
+  scroll-snap-align: start;
+}
+
 .entries {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));

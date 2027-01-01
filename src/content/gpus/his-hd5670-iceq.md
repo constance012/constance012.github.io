@@ -2,6 +2,8 @@
 name: Radeon HD 5670
 releaseYear: 2010
 summary: The first DirectX 11 card for less than $100.
+rarity: Rare
+specsUrl: https://www.techpowerup.com/gpu-specs/radeon-hd-5670.c248
 ---
 
 ## History

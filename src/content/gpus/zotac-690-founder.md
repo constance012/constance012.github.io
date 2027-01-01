@@ -3,6 +3,8 @@ name: GeForce GTX 690
 variant: NVIDIA reference design
 releaseYear: 2012
 summary: Two flagship chips on one card, from an era that has since ended.
+rarity: Rare
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gtx-690.c361
 ---
 
 ## History

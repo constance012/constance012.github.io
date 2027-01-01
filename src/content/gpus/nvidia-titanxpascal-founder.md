@@ -3,6 +3,8 @@ name: TITAN X (Pascal)
 variant: NVIDIA reference design
 releaseYear: 2016
 summary: The first TITAN to drop the GeForce name, unveiled to AI researchers at Stanford.
+rarity: Rare
+specsUrl: https://www.techpowerup.com/gpu-specs/titan-x-pascal.c2863
 ---
 
 ## History

@@ -2,16 +2,17 @@
 // The layout of a single game or graphics card: facts beside the story, pictures below.
 import type { ImageMetadata } from 'astro';
 import { Image, getImage } from 'astro:assets';
+import PictureViewer from './PictureViewer.astro';
 
 interface Props {
   heading: string;
   summary: string;
   back: { href: string; text: string };
   cover: { image: ImageMetadata; alt: string };
-  /** Opens the cover at full size when clicked. */
+  /** Opens the cover in the picture viewer when clicked, as the first picture. */
   linkCover?: boolean;
-  /** Names and values, shown in this order. Empty values are left out. */
-  facts: [name: string, value: string | number | undefined][];
+  /** Names and values, shown in this order. A value can be a list of links. Empty values are left out. */
+  facts: [name: string, value: string | number | { href: string; text: string }[] | undefined][];
   galleryHeading: string;
   /** The pictures below the story, in one row that scrolls sideways. Left out when empty. */
   gallery: { image: ImageMetadata; alt: string }[];
@@ -39,7 +40,7 @@ const pictureWidth = { wide: 960, tall: 480, square: 640 }[shape];
   <aside>
     {
       coverHref ? (
-        <a class="cover" href={coverHref}>
+        <a class="cover" href={coverHref} data-picture>
           <Image src={cover.image} alt={cover.alt} width={640} loading="eager" />
         </a>
       ) : (
@@ -60,7 +61,16 @@ const pictureWidth = { wide: 960, tall: 480, square: 640 }[shape];
           .map(([name, value]) => (
             <div>
               <dt>{name}</dt>
-              <dd>{value}</dd>
+              <dd>
+                {Array.isArray(value)
+                  ? value.map(({ href, text }, index) => (
+                      <>
+                        {index > 0 && ', '}
+                        <a href={href}>{text}</a>
+                      </>
+                    ))
+                  : value}
+              </dd>
             </div>
           ))
       }
@@ -75,10 +85,10 @@ const pictureWidth = { wide: 960, tall: 480, square: 640 }[shape];
     pictures.length > 0 && (
       <section>
         <h2>{galleryHeading}</h2>
-        <ul class={shape}>
+        <ul class:list={['scroll-row', shape]}>
           {pictures.map(({ image, alt, full }) => (
             <li>
-              <a href={full}>
+              <a href={full} data-picture>
                 <Image src={image} alt={alt} width={pictureWidth} />
               </a>
             </li>
@@ -88,6 +98,8 @@ const pictureWidth = { wide: 960, tall: 480, square: 640 }[shape];
     )
   }
 </article>
+
+<PictureViewer />
 
 <style>
   article {
@@ -103,6 +115,7 @@ const pictureWidth = { wide: 960, tall: 480, square: 640 }[shape];
   }
 
   .summary {
+    max-width: none; /* Wraps only when the screen is too narrow. */
     margin-top: 0.75rem;
     font-size: 1.125rem;
   }
@@ -175,31 +188,12 @@ const pictureWidth = { wide: 960, tall: 480, square: 640 }[shape];
     color: var(--color-heading);
   }
 
-  /* Runs to the screen edges. The next picture is always partly visible on a phone. */
-  section ul {
-    --picture-width: 18rem;
-    display: flex;
-    gap: 1rem;
-    margin: 1rem calc(-1 * var(--page-padding)) 0;
-    padding: 0.5rem var(--page-padding) 1rem;
-    list-style: none;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: var(--page-padding);
-    scrollbar-color: var(--color-accent) var(--color-surface);
-  }
-
   section ul.wide {
-    --picture-width: 30rem;
+    --item-width: 30rem;
   }
 
   section ul.tall {
-    --picture-width: 15rem;
-  }
-
-  section li {
-    flex: 0 0 min(75%, var(--picture-width));
-    scroll-snap-align: start;
+    --item-width: 15rem;
   }
 
   section li a {

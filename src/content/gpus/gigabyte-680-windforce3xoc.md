@@ -2,6 +2,8 @@
 name: GeForce GTX 680
 releaseYear: 2012
 summary: The card that started the Kepler generation.
+rarity: Uncommon
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gtx-680.c342
 ---
 
 ## History

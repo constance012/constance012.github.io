@@ -1,0 +1,330 @@
+---
+// Opens the pictures of a page over the page. It takes every link marked with data-picture, in the order they
+// appear, and shows the picture the link leads to. Without JavaScript, the links open the picture themselves.
+import PixelIcon from './PixelIcon.astro';
+
+const icons = {
+  previous: ['...##.', '..##..', '.##...', '.##...', '..##..', '...##.'],
+  next: ['.##...', '..##..', '...##.', '...##.', '..##..', '.##...'],
+  'zoom-in': ['..##..', '..##..', '######', '######', '..##..', '..##..'],
+  'zoom-out': ['......', '......', '######', '######', '......', '......'],
+  close: ['##..##', '######', '.####.', '.####.', '######', '##..##'],
+};
+const labels = {
+  previous: 'Previous picture',
+  next: 'Next picture',
+  'zoom-in': 'Zoom in',
+  'zoom-out': 'Zoom out',
+  close: 'Close',
+};
+const buttons = (Object.keys(icons) as (keyof typeof icons)[]).map((action) => ({
+  action,
+  label: labels[action],
+  icon: icons[action],
+}));
+---
+
+<dialog class="viewer" aria-label="Picture viewer" aria-describedby="viewer-help">
+  <div class="stage">
+    <img alt="" draggable="false" />
+  </div>
+  <p class="caption" aria-live="polite"></p>
+  {
+    buttons.map(({ action, label, icon }) => (
+      <button type="button" class:list={['button', action]} data-action={action} aria-label={label} title={label}>
+        <PixelIcon rows={icon} size={18} />
+      </button>
+    ))
+  }
+  <p id="viewer-help" class="visually-hidden">
+    The arrow keys change the picture. Plus and minus zoom. Shift and an arrow key move a zoomed picture.
+  </p>
+</dialog>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-picture]')];
+  const viewer = document.querySelector<HTMLDialogElement>('dialog.viewer')!;
+  const stage = viewer.querySelector<HTMLElement>('.stage')!;
+  const picture = stage.querySelector('img')!;
+  const caption = viewer.querySelector<HTMLElement>('.caption')!;
+  const button = (action: string) => viewer.querySelector<HTMLButtonElement>(`[data-action="${action}"]`)!;
+
+  const maxZoom = 5;
+  const zoomStep = 1.5;
+  const doubleTapZoom = 2.5;
+  const swipeDistance = 50;
+  const tapDistance = 10; // A finger that moves less than this has tapped.
+  const doubleTapTime = 350;
+
+  let index = 0;
+  let zoom = 1; // 1 fits the whole picture on the screen.
+  let x = 0; // How far the picture is moved from the middle, in pixels.
+  let y = 0;
+
+  const limit = (value: number, most: number) => Math.min(Math.max(value, -most), most);
+
+  /** The size of the picture on the screen, without the empty space beside it. */
+  function pictureSize() {
+    const { clientWidth, clientHeight } = stage;
+    const { naturalWidth, naturalHeight } = picture;
+    const fit = Math.min(clientWidth / naturalWidth, clientHeight / naturalHeight) * zoom;
+    return { width: naturalWidth * fit, height: naturalHeight * fit };
+  }
+
+  /** Moves the picture, but never its edges into the screen. */
+  function moveTo(newX: number, newY: number) {
+    const { width, height } = pictureSize();
+    x = limit(newX, Math.max(0, (width - stage.clientWidth) / 2)) || 0;
+    y = limit(newY, Math.max(0, (height - stage.clientHeight) / 2)) || 0;
+    picture.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`;
+    stage.classList.toggle('zoomed', zoom > 1);
+    button('zoom-in').disabled = zoom >= maxZoom;
+    button('zoom-out').disabled = zoom <= 1;
+  }
+
+  /** A position on the screen, measured from the middle of the stage. */
+  function fromMiddle({ clientX, clientY }: { clientX: number; clientY: number }) {
+    const box = stage.getBoundingClientRect();
+    return { x: clientX - box.left - box.width / 2, y: clientY - box.top - box.height / 2 };
+  }
+
+  /** Zooms while the given point of the picture stays in place. Without a point, that is the middle. */
+  function zoomTo(newZoom: number, point = { x: 0, y: 0 }) {
+    const before = zoom;
+    zoom = Math.min(Math.max(newZoom, 1), maxZoom);
+    moveTo(point.x - ((point.x - x) * zoom) / before, point.y - ((point.y - y) * zoom) / before);
+  }
+
+  /** Shows the small picture of the page until the large one has arrived. */
+  async function show(newIndex: number) {
+    index = (newIndex + links.length) % links.length;
+    const link = links[index];
+    const small = link.querySelector('img')!;
+    picture.src = small.currentSrc || link.href;
+    picture.alt = small.alt;
+    caption.textContent = `${small.alt} (${index + 1}\u00a0of\u00a0${links.length})`;
+    zoom = 1;
+    moveTo(0, 0);
+
+    const large = new Image();
+    large.src = link.href;
+    try {
+      await large.decode();
+    } catch {
+      return; // The small picture stays.
+    }
+    if (links[index] !== link) return;
+    picture.src = large.src;
+    new Image().src = links[(index + 1) % links.length].href; // Ready before the visitor asks for it.
+  }
+
+  const actions: Record<string, () => void> = {
+    previous: () => show(index - 1),
+    next: () => show(index + 1),
+    'zoom-in': () => zoomTo(zoom * zoomStep),
+    'zoom-out': () => zoomTo(zoom / zoomStep),
+    close: () => viewer.close(),
+  };
+
+  links.forEach((link, number) =>
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return; // The visitor wants a new tab or window.
+      if (visualViewport && visualViewport.scale > 1.01) return; // The viewer would not fit on a page zoomed in by hand.
+      event.preventDefault();
+      viewer.showModal();
+      show(number);
+    }),
+  );
+  button('previous').hidden = button('next').hidden = links.length < 2;
+
+  viewer.addEventListener('click', (event) => {
+    const action = (event.target as Element).closest<HTMLElement>('[data-action]')?.dataset.action;
+    if (action) actions[action]();
+  });
+  viewer.addEventListener('close', () => {
+    picture.removeAttribute('src');
+    links[index].focus();
+  });
+  addEventListener('resize', () => viewer.open && moveTo(x, y));
+
+  const pan = 80;
+  const directions: Record<string, [x: number, y: number]> = {
+    ArrowLeft: [pan, 0],
+    ArrowRight: [-pan, 0],
+    ArrowUp: [0, pan],
+    ArrowDown: [0, -pan],
+  };
+  viewer.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.shiftKey && event.key in directions) {
+      const [right, down] = directions[event.key];
+      moveTo(x + right, y + down);
+    } else if (event.key === 'ArrowLeft') actions.previous();
+    else if (event.key === 'ArrowRight') actions.next();
+    else if (event.key === '+' || event.key === '=') actions['zoom-in']();
+    else if (event.key === '-') actions['zoom-out']();
+    else return;
+    event.preventDefault();
+  });
+
+  stage.addEventListener(
+    'wheel',
+    (event) => {
+      event.preventDefault();
+      // Some mice count in lines instead of pixels.
+      const distance = event.deltaY * (event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 33 : 1);
+      zoomTo(zoom * Math.exp(-limit(distance, 100) / 400), fromMiddle(event));
+    },
+    { passive: false },
+  );
+  const toggleZoom = (event: MouseEvent) => zoomTo(zoom > 1 ? 1 : doubleTapZoom, fromMiddle(event));
+  // Only some phones send this event for a double tap, so letGo looks for those itself.
+  stage.addEventListener('dblclick', (event) => usesMouse && toggleZoom(event));
+
+  // One finger or the mouse drags a zoomed picture. One finger on a whole picture swipes. Two fingers zoom.
+  const touches = new Map<number, { x: number; y: number }>();
+  let usesMouse = false;
+  let start: { x: number; y: number } | undefined; // Where a single finger touched the screen.
+  let lastTap: { x: number; y: number; time: number } | undefined;
+
+  const middle = () => {
+    const [a, b = a] = [...touches.values()];
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, distance: Math.hypot(a.x - b.x, a.y - b.y) };
+  };
+
+  stage.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    stage.setPointerCapture(event.pointerId);
+    touches.set(event.pointerId, fromMiddle(event));
+    usesMouse = event.pointerType === 'mouse';
+    start = touches.size === 1 && !usesMouse ? fromMiddle(event) : undefined;
+  });
+  stage.addEventListener('pointermove', (event) => {
+    if (!touches.has(event.pointerId)) return;
+    const before = middle();
+    touches.set(event.pointerId, fromMiddle(event));
+    const after = middle();
+    if (zoom > 1) moveTo(x + after.x - before.x, y + after.y - before.y);
+    if (before.distance > 0) zoomTo((zoom * after.distance) / before.distance, after);
+  });
+  const letGo = (event: PointerEvent) => {
+    if (!touches.delete(event.pointerId) || !start || event.type === 'pointercancel') return;
+    const end = fromMiddle(event);
+    const [right, down] = [end.x - start.x, end.y - start.y];
+    start = undefined;
+
+    const tap = Math.hypot(right, down) < tapDistance ? { ...end, time: event.timeStamp } : undefined;
+    if (tap && lastTap && tap.time - lastTap.time < doubleTapTime && Math.hypot(tap.x - lastTap.x, tap.y - lastTap.y) < 40) {
+      lastTap = undefined;
+      toggleZoom(event);
+      return;
+    }
+    lastTap = tap;
+
+    if (zoom === 1 && links.length > 1 && Math.abs(right) > swipeDistance && Math.abs(right) > Math.abs(down)) {
+      actions[right > 0 ? 'previous' : 'next']();
+    }
+  };
+  stage.addEventListener('pointerup', letGo);
+  stage.addEventListener('pointercancel', letGo);
+</script>
+
+<style>
+  .viewer {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    touch-action: none; /* The script handles every touch. The browser would zoom the whole page, buttons included. */
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+
+  .viewer[open] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  /* The page behind stays where it is. */
+  :global(html:has(.viewer[open])) {
+    overflow: hidden;
+  }
+
+  .stage {
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .zoomed {
+    cursor: grab;
+  }
+
+  .zoomed:active {
+    cursor: grabbing;
+  }
+
+  .caption {
+    max-width: none;
+    padding: 0.75rem 1rem;
+    text-align: center;
+  }
+
+  button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+  }
+
+  button[hidden] {
+    display: none;
+  }
+
+  button:disabled {
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: default;
+  }
+
+  .close,
+  .zoom-in,
+  .zoom-out {
+    top: 0.75rem;
+  }
+
+  .close {
+    right: 0.75rem;
+  }
+
+  .zoom-in {
+    right: 4.25rem;
+  }
+
+  .zoom-out {
+    right: 7.75rem;
+  }
+
+  .previous,
+  .next {
+    top: calc(50% - 1.375rem);
+  }
+
+  .previous {
+    left: 0.75rem;
+  }
+
+  .next {
+    right: 0.75rem;
+  }
+</style>

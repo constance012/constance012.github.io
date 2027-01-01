@@ -2,6 +2,8 @@
 name: GeForce GTX 980 Ti
 releaseYear: 2015
 summary: The last great card of the Maxwell generation, and a favorite of overclockers.
+rarity: Uncommon
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gtx-980-ti.c2724
 ---
 
 ## History

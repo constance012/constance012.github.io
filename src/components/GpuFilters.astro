@@ -1,0 +1,208 @@
+---
+// Filters and sorting for the GPU page. Any choice replaces the rows with one grid, in which each matching card
+// appears once. The choices are part of the page address, so a view can be shared and the Back button returns to it.
+import { rarities } from '../content.config';
+import type { Gpu } from '../lib/gpus';
+
+interface Props {
+  gpus: Gpu[];
+}
+
+const { gpus } = Astro.props;
+
+/** Only values that cards on the page have, each once. */
+const unique = <T,>(values: (T | undefined)[]) => [...new Set(values.filter((value) => value !== undefined))];
+const years = unique(gpus.map(({ year }) => year)).sort((a, b) => a - b);
+const byName = (a: string, b: string) => a.localeCompare(b);
+
+const filters = [
+  { name: 'year', label: 'Release year', all: 'All years', values: years.toReversed() },
+  {
+    name: 'rarity',
+    label: 'Rarity',
+    all: 'All levels',
+    values: rarities.filter((level) => gpus.some(({ rarity }) => rarity === level)),
+  },
+  { name: 'chip', label: 'Chip maker', all: 'All chip makers', values: unique(gpus.map(({ data }) => data.chipMaker)).sort(byName) },
+  { name: 'brand', label: 'Card brand', all: 'All brands', values: unique(gpus.map(({ data }) => data.brand)).sort(byName) },
+];
+
+const orders = {
+  newest: 'Newest first',
+  oldest: 'Oldest first',
+  rarest: 'Rarest first',
+  common: 'Most common first',
+  name: 'Name, A to Z',
+  'name-reversed': 'Name, Z to A',
+};
+
+const count = `${gpus.length} ${gpus.length === 1 ? 'card' : 'cards'}`;
+const period = years.length > 1 ? `${years[0]} to ${years.at(-1)}` : years[0];
+---
+
+<form class="filters" autocomplete="off" data-rarities={JSON.stringify(rarities)}>
+  {
+    filters.map(({ name, label, all, values }) => (
+      <label>
+        {label}
+        <select name={name}>
+          <option value="">{all}</option>
+          {values.map((value) => (
+            <option>{value}</option>
+          ))}
+        </select>
+      </label>
+    ))
+  }
+  <label>
+    Sort by
+    <select name="sort">
+      <option value="">Lineup</option>
+      {Object.entries(orders).map(([value, text]) => <option value={value}>{text}</option>)}
+    </select>
+  </label>
+</form>
+<div class="result">
+  <p aria-live="polite" data-count>{[count, period].filter(Boolean).join(', ')}</p>
+  <button type="button" class="button" hidden data-clear>Clear all</button>
+</div>
+<section hidden data-matches>
+  <h2 class="visually-hidden">Matching cards</h2>
+  <ul class="entries"></ul>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form.filters');
+  if (form) setUp(form);
+
+  function setUp(form: HTMLFormElement) {
+    const lineups = document.querySelector<HTMLElement>('[data-lineups]')!;
+    const matches = document.querySelector<HTMLElement>('[data-matches]')!;
+    const countText = document.querySelector<HTMLElement>('[data-count]')!;
+    const clear = document.querySelector<HTMLButtonElement>('[data-clear]')!;
+    const selects = [...form.querySelectorAll('select')];
+    const rarities: string[] = JSON.parse(form.dataset.rarities!);
+    const wholeCollection = countText.textContent;
+
+    // A card can be in several rows, but the grid shows it once.
+    const cards = new Map<string, HTMLElement>();
+    for (const card of lineups.querySelectorAll<HTMLElement>('li[data-id]')) {
+      if (!cards.has(card.dataset.id!)) cards.set(card.dataset.id!, card.cloneNode(true) as HTMLElement);
+    }
+
+    type Compare = (a: HTMLElement, b: HTMLElement) => number;
+    const year = (card: HTMLElement) => Number(card.dataset.year);
+    const level = (card: HTMLElement) => rarities.indexOf(card.dataset.rarity!);
+    const byName: Compare = (a, b) => a.dataset.name!.localeCompare(b.dataset.name!, 'en', { numeric: true });
+    const newest: Compare = (a, b) => year(b) - year(a) || byName(a, b);
+
+    /** Cards without a text have no year or rarity, and come last in both directions. */
+    const missingLast =
+      (value: 'year' | 'rarity', compare: Compare): Compare =>
+      (a, b) =>
+        Number(!a.dataset[value]) - Number(!b.dataset[value]) || (a.dataset[value] ? compare(a, b) : byName(a, b));
+
+    const orders: Record<string, Compare> = {
+      newest: missingLast('year', newest),
+      oldest: missingLast('year', (a, b) => year(a) - year(b) || byName(a, b)),
+      rarest: missingLast('rarity', (a, b) => level(a) - level(b) || newest(a, b)),
+      common: missingLast('rarity', (a, b) => level(b) - level(a) || newest(a, b)),
+      name: byName,
+      'name-reversed': (a, b) => byName(b, a),
+    };
+
+    function show() {
+      const chosen = selects.filter(({ value }) => value);
+      const filters = chosen.filter(({ name }) => name !== 'sort');
+      const found = [...cards.values()].filter((card) =>
+        filters.every(({ name, value }) => card.dataset[name] === value),
+      );
+
+      const sorting = selects.find(({ name }) => name === 'sort')!.value || 'newest';
+      const grid = chosen.length > 0;
+      matches.querySelector('ul')!.replaceChildren(...(grid ? found.sort(orders[sorting]) : []));
+      matches.hidden = !grid;
+      lineups.hidden = grid;
+      clear.hidden = !grid;
+      countText.textContent =
+        filters.length > 0 ? `${found.length} of ${cards.size} cards match` : wholeCollection;
+    }
+
+    /** Takes the choices from the page address. A value that is not in the list is ignored. */
+    function readAddress() {
+      const address = new URLSearchParams(location.search);
+      for (const select of selects) {
+        const value = address.get(select.name) ?? '';
+        select.value = [...select.options].some((option) => option.value === value) ? value : '';
+      }
+    }
+
+    function writeAddress() {
+      const chosen = selects.filter(({ value }) => value).map(({ name, value }) => [name, value]);
+      const search = new URLSearchParams(chosen).toString();
+      history.replaceState(null, '', search ? `?${search}` : location.pathname);
+    }
+
+    form.addEventListener('change', () => {
+      writeAddress();
+      show();
+    });
+    form.addEventListener('submit', (event) => event.preventDefault());
+    clear.addEventListener('click', () => {
+      form.reset();
+      writeAddress();
+      show();
+      selects[0].focus(); // The button disappears, so the keyboard needs a new place.
+    });
+
+    readAddress();
+    show();
+  }
+</script>
+
+<style>
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 1rem;
+  }
+
+  label {
+    display: grid;
+    gap: 0.25rem;
+    color: var(--color-heading);
+  }
+
+  select {
+    width: 100%;
+    min-width: 0;
+    padding: 0.5rem;
+    border: 0;
+    border-bottom: var(--pixel) solid var(--color-accent);
+    border-radius: 0;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    min-height: 2.6rem; /* The height of the button, so nothing moves when it appears. */
+    margin-block: 1rem 1.5rem;
+  }
+
+  .result button[hidden] {
+    display: none;
+  }
+
+  /* They do nothing without JavaScript. The rows below still show every card. */
+  @media (scripting: none) {
+    .filters {
+      display: none;
+    }
+  }
+</style>

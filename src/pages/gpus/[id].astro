@@ -3,14 +3,21 @@ import { render } from 'astro:content';
 import DetailPage from '../../components/DetailPage.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getGpus } from '../../lib/gpus';
+import { getLineups, others } from '../../lib/lineups';
 
 export async function getStaticPaths() {
-  return (await getGpus()).map((gpu) => ({ params: { id: gpu.id }, props: { gpu } }));
+  const gpus = await getGpus();
+  const lineups = getLineups(gpus).filter(({ id }) => id !== others.id);
+  return gpus.map((gpu) => ({
+    params: { id: gpu.id },
+    props: { gpu, lineups: lineups.filter(({ cards }) => cards.includes(gpu)) },
+  }));
 }
 
-const { data, story, name, variant, summary, year } = Astro.props.gpu;
+const { gpu, lineups } = Astro.props;
+const { data, story, name, variant, summary, year, rarity, specsUrl } = gpu;
 const { Content } = story ? await render(story) : {};
-const [cover, ...others] = data.photos;
+const [cover, ...morePhotos] = data.photos;
 ---
 
 <BaseLayout
@@ -28,14 +35,23 @@ const [cover, ...others] = data.photos;
       ['Variant', variant],
       ['Chip maker', data.chipMaker],
       ['Release year', year],
+      ['Rarity', rarity],
+      ['Lineups', lineups.length > 0 ? lineups.map(({ id, name }) => ({ href: `/gpus/#${id}`, text: name })) : undefined],
       ['Memory', data.vram],
       ['Memory bus', data.memoryBus],
       ['Ports', data.ports],
       ['Box', data.box],
     ]}
     galleryHeading="More photos"
-    gallery={others.map((image, index) => ({ image, alt: `Photo ${index + 2} of the ${name}` }))}
+    gallery={morePhotos.map((image, index) => ({ image, alt: `Photo ${index + 2} of the ${name}` }))}
   >
+    {
+      specsUrl && (
+        <a slot="links" class="button" href={specsUrl}>
+          Full specs on TechPowerUp
+        </a>
+      )
+    }
     {Content ? <Content /> : <p>The story of this card is still being written.</p>}
   </DetailPage>
 </BaseLayout>

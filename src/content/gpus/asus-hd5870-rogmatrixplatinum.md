@@ -2,6 +2,9 @@
 name: Radeon HD 5870
 releaseYear: 2010
 summary: The world's first DirectX 11 GPU, and the last great legacy of ATI.
+rarity: Rare
+legend: true
+specsUrl: https://www.techpowerup.com/gpu-specs/radeon-hd-5870.c253
 ---
 
 ## History

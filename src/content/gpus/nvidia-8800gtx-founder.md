@@ -3,6 +3,9 @@ name: GeForce 8800 GTX
 variant: NVIDIA reference design
 releaseYear: 2006
 summary: The pioneer of DirectX 10 and CUDA, a historical relic and a true legend.
+rarity: Very Rare
+legend: true
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-8800-gtx.c187
 ---
 
 ## History
@@ -15,4 +18,4 @@ Few cards mark a turning point as clearly as this one. TechPowerUp found it abou
 
 ## Rarity
 
-**Very rare.** Its place in history makes the 8800 GTX a card that many collectors look for, and it is very hard to find today. Most brands sold NVIDIA's own design with their stickers on the cooler. This one has no brand's sticker at all, only NVIDIA's artwork, and it is in pristine condition after about twenty years. Together that makes it exceptionally rare, and the only thing missing is the box.
+**Very Rare.** Its place in history makes the 8800 GTX a card that many collectors look for, and it is very hard to find today. Most brands sold NVIDIA's own design with their stickers on the cooler. This one has no brand's sticker at all, only NVIDIA's artwork, and it is in pristine condition after about twenty years. The only thing missing is the box, which would make it exceptionally rare.

@@ -2,6 +2,8 @@
 name: GeForce GTX TITAN Black
 releaseYear: 2014
 summary: Kepler at its fullest, and one of the last TITANs of the GeForce family.
+rarity: Very Rare
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gtx-titan-black.c2549
 ---
 
 ## History
@@ -14,4 +16,4 @@ A card that asked its owner to take it apart and swap the cooler is a story of i
 
 ## Rarity
 
-**Very rare.** It cost around $1,000 and was sold to a small group of enthusiasts. NVIDIA did not let other brands sell this card with their own coolers, so most kept NVIDIA's single-fan design. This one wears three fans because an owner fitted them by hand, and it is fully working. A set that still has its box would be rarer still.
+**Very Rare.** It cost around $1,000 and was sold to a small group of enthusiasts. NVIDIA did not let other brands sell this card with their own coolers, so most kept NVIDIA's single-fan design. This one wears three fans because an owner fitted them by hand, and it is fully working. A set that still has its box would be rarer still.

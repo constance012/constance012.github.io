@@ -2,6 +2,8 @@
 name: GeForce GTX 1080
 releaseYear: 2016
 summary: The card that began Pascal, one of NVIDIA's biggest steps forward.
+rarity: Uncommon
+specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gtx-1080.c2839
 ---
 
 ## History
