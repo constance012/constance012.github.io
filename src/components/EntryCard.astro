@@ -24,7 +24,7 @@ const { image, alt, heading, details, href, headingLevel: Heading = 'h2', isPhot
   <Image src={image} alt={alt} width={640} />
   <div>
     <Heading class="heading">{href ? <a href={href}>{heading}</a> : heading}</Heading>
-    <p>{details}</p>
+    <p class="details">{details}</p>
     <slot />
   </div>
 </li>
@@ -57,6 +57,11 @@ const { image, alt, heading, details, href, headingLevel: Heading = 'h2', isPhot
 
   .heading {
     font-size: 1.25rem;
+  }
+
+  /* Sets the facts of a graphics card apart from the summary below them. */
+  .photo .details {
+    font-style: italic;
   }
 
   a,
