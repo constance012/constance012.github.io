@@ -3,5 +3,5 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://constance012.github.io',
+  site: 'https://constance-anderson.is-a.dev',
 });

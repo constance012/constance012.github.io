@@ -6,7 +6,7 @@ import sharp from 'sharp';
 
 const OUTPUT = 'src/generated/gpus';
 const VERSION_FILE = 'public/gpu-version.txt';
-const LIVE_VERSION = 'https://constance012.github.io/gpu-version.txt';
+const LIVE_VERSION = 'https://constance-anderson.is-a.dev/gpu-version.txt';
 const LONGEST_SIDE = 2560;
 
 const { GOOGLE_SERVICE_ACCOUNT_KEY, GPU_SHEET_ID, GPU_PHOTOS_FOLDER_ID, GITHUB_OUTPUT, GITHUB_REF } = process.env;
