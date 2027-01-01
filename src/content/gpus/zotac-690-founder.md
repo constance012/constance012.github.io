@@ -4,6 +4,7 @@ variant: NVIDIA reference design
 releaseYear: 2012
 summary: Two flagship chips on one card, from an era that has since ended.
 rarity: Rare
+dualGpu: true
 specsUrl: https://www.techpowerup.com/gpu-specs/geforce-gtx-690.c361
 ---
 

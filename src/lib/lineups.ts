@@ -12,9 +12,11 @@ interface Lineup {
 const lineups: Lineup[] = [
   { id: 'legends', name: 'Legends', fits: ({ legend }) => legend },
   { id: 'titans', name: 'Titans', fits: ({ data }) => /\btitan/i.test(data.model) },
+  { id: 'dual-gpu', name: 'Dual-GPU', fits: ({ dualGpu }) => dualGpu },
   { id: 'republic-of-gamers', name: 'Republic of Gamers', fits: inVariant(/\bROG\b|republic of gamers/i) },
   { id: 'hall-of-fame', name: 'Hall of Fame', fits: inVariant(/\bHOF\b|hall of fame/i) },
   { id: 'lightning', name: 'Lightning', fits: inVariant(/\blightning\b/i) },
+  { id: 'twin-frozr', name: 'Twin Frozr', fits: inVariant(/\btwin frozr\b/i) },
   { id: 'complete-in-box', name: 'Complete in Box', fits: ({ data }) => /^complete in box$/i.test(data.box ?? '') },
   { id: 'reference-designs', name: 'Reference Designs', fits: inVariant(/\bfounders? edition\b|\breference\b/i) },
   { id: 'low-profile', name: 'Low Profile', fits: inVariant(/\blow[ -]profile\b/i) },

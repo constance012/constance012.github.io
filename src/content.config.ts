@@ -71,6 +71,8 @@ const gpuStories = defineCollection({
     rarity: z.enum(rarities),
     /** Puts the card in the Legends row, for cards with a significant place in history. */
     legend: z.boolean().default(false),
+    /** Puts the card in the Dual-GPU row, for cards with two graphics chips on one board. */
+    dualGpu: z.boolean().default(false),
     /** The model's page in the TechPowerUp GPU database. */
     specsUrl: z.url(),
   }),
