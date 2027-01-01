@@ -4,7 +4,10 @@ interface Lineup {
   /** Also the address of the row on the GPU page, such as /gpus/#titans. */
   id: string;
   name: string;
-  /** Whether a card belongs here. The model, variant and box are the spreadsheet's own words. */
+  /**
+   * Whether a card belongs here. The model, variant and box are the spreadsheet's own words.
+   * The memory bus is not: the sync turns "256 x2" into "2 × 256-bit".
+   */
   fits: (card: Gpu) => boolean;
 }
 
@@ -12,7 +15,7 @@ interface Lineup {
 const lineups: Lineup[] = [
   { id: 'legends', name: 'Legends', fits: ({ legend }) => legend },
   { id: 'titans', name: 'Titans', fits: ({ data }) => /\btitan/i.test(data.model) },
-  { id: 'dual-gpu', name: 'Dual-GPU', fits: ({ dualGpu }) => dualGpu },
+  { id: 'dual-gpu', name: 'Dual-GPU', fits: ({ data }) => /^2 ×/.test(data.memoryBus ?? '') },
   { id: 'republic-of-gamers', name: 'Republic of Gamers', fits: inVariant(/\bROG\b|republic of gamers/i) },
   { id: 'hall-of-fame', name: 'Hall of Fame', fits: inVariant(/\bHOF\b|hall of fame/i) },
   { id: 'lightning', name: 'Lightning', fits: inVariant(/\blightning\b/i) },

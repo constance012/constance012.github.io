@@ -22,7 +22,6 @@ export async function getGpus() {
         year: story?.data.releaseYear,
         rarity: story?.data.rarity,
         legend: story?.data.legend ?? false,
-        dualGpu: story?.data.dualGpu ?? false,
         specsUrl: story?.data.specsUrl,
       };
     }),

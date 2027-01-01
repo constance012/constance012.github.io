@@ -67,8 +67,6 @@ specsUrl: https://www.techpowerup.com/gpu-specs/radeon-hd-5670.c248
   user to check the link.
 - `legend`: optional. `legend: true` puts the card in the Legends row. Only the user decides this. Suggest it for a card
   that changed GPU history.
-- `dualGpu`: `dualGpu: true` on every card with two graphics chips, which puts it in the Dual-GPU row. Its memory bus in
-  the spreadsheet ends in `x2`, such as `256 x2`. Leave it out for all other cards.
 - `variant`: optional, only when the spreadsheet's wording does not suit the website.
 - Any other field stops the build.
 
